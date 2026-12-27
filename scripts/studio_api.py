@@ -1,4 +1,4 @@
-"""Local Unsloth Studio transport for Selflayer. Studio owns the model servers."""
+"""Local chat providers and Unsloth Studio services for Selflayer."""
 
 import array
 import base64
@@ -22,6 +22,7 @@ from urllib.request import build_opener, ProxyHandler, Request
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from setup_studio import STUDIO, NoRedirect
+import speech_server
 
 ASR = "audio-cpp/audio.cpp-gguf/Nemotron-3.5-ASR-Streaming-0.6B-GGUF"
 CHAT = "unsloth/Qwen3.5-4B-GGUF"
@@ -322,15 +323,50 @@ def read_live_stream(response, on_text):
     raise StudioError("Live planning stream ended early.")
 
 
+def local_route():
+    # Live never sends app state to a cloud chat provider. Outside the app,
+    # legacy Studio scripts have no active profile and retain their own route.
+    folder = os.environ.get("WHISPERPUNK_MODELS")
+    if not folder:
+        return None
+    try:
+        config = json.loads((Path(folder).parent / "chat.json").read_text())
+    except FileNotFoundError:
+        return "http://127.0.0.1:8080/v1", "qwen3.5-4b", "blazer"
+    if config.get("runtime") not in ("blazer", "ollama", "openai"):
+        return None
+    return speech_server.local_base(config["endpoint"]), config["model"], config["runtime"]
+
+
+def local_completion(body, timeout, on_text=None):
+    route = local_route()
+    if not route:
+        warm_live()
+        return request("/v1/chat/completions", body, timeout=timeout,
+                       **({"event_stream": True, "live_delta": on_text} if on_text else {}))
+    endpoint, model, runtime = route
+    payload = dict(body, model=model, stream=bool(on_text))
+    if runtime != "blazer":
+        payload.pop("chat_template_kwargs", None)
+    req = Request(endpoint + "/chat/completions", data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json"})
+    try:
+        with CLIENT.open(req, timeout=timeout) as response:
+            if on_text and "text/event-stream" in response.headers.get("Content-Type", ""):
+                return read_live_stream(response, on_text)
+            return json.loads(response.read(1024 * 1024))
+    except (OSError, ValueError) as exc:
+        raise StudioError(f"Check the local {runtime} server, model and chat settings.") from exc
+
+
 def propose_live(system, context, on_text=None):
-    warm_live()
-    value = request("/v1/chat/completions", {
+    value = local_completion({
         "model": CHAT,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": context}],
         "max_tokens": 180, "temperature": 0, "chat_template_kwargs": {"enable_thinking": False},
         "response_format": {"type": "json_object"},
         **({"stream": True} if on_text else {}),
-    }, timeout=25, **({"event_stream": True, "live_delta": on_text} if on_text else {}))
+    }, timeout=25, on_text=on_text)
     try:
         return json.loads(value["choices"][0]["message"]["content"])
     except (TypeError, KeyError, IndexError, ValueError):
@@ -376,9 +412,7 @@ Use city="" for current location. Unit values: Auto, °C, °F.""", json.dumps(cm
 
 
 def voice_answer(text, personality=""):
-    warm_live()  # Studio can idle-unload Qwen during a long session.
-    value = request(
-        "/v1/chat/completions",
+    value = local_completion(
         {
             "model": CHAT,
             "messages": [
@@ -521,19 +555,25 @@ def speech_candidate(result, allowed):
     return text, "accepted"
 
 
-def transcribe(pcm, language):
+def transcribe(pcm, language, server=None):
     allowed = set(ASR_LOCALES) if language == "en_ru" else {language}
     if not allowed <= ASR_LOCALES.keys():
         raise StudioError("Choose English, Russian, or English + Russian.")
-    body = {
+    body = None if server else {
         "model": ASR,
         "engine": "audiocpp",
         "audio": base64.b64encode(pcm_wav(pcm)).decode(),
     }
 
     def decode(locale=None):
-        params = dict(body, language=ASR_LOCALES[locale]) if locale else body
-        result = request("/api/inference/audio/transcribe", params, owner=True, timeout=55)
+        if server:
+            try:
+                result = speech_server.decode(CLIENT, server, pcm_wav(pcm), locale)
+            except (OSError, ValueError) as exc:
+                raise StudioError("Check the local speech server and model in speech-server.json.") from exc
+        else:
+            params = dict(body, language=ASR_LOCALES[locale]) if locale else body
+            result = request("/api/inference/audio/transcribe", params, owner=True, timeout=55)
         return speech_candidate(result, {locale} if locale else allowed)
 
     if language != "en_ru":
@@ -570,7 +610,8 @@ def wav_pcm(path):
 
 
 class Speech:
-    def __init__(self):
+    def __init__(self, server=None):
+        self.server = server
         self.reset()
 
     def reset(self):
@@ -589,6 +630,8 @@ class Speech:
             self.language = cmd.get("language", "en_ru")
             return {}
         if op is None and not cmd.get("path"):
+            if self.server:
+                return {"ready": True, "streaming": True}
             request(
                 "/api/inference/audio/stt/load",
                 {"model": ASR, "engine": "audiocpp"},
@@ -598,7 +641,7 @@ class Speech:
             return {"ready": True, "streaming": True}
         pcm = wav_pcm(cmd["path"])
         if op is None:
-            text = transcribe(pcm, cmd.get("language", "en_ru"))
+            text = transcribe(pcm, cmd.get("language", "en_ru"), self.server)
             if text is None:
                 raise StudioError("Could not recognize the selected language. Please try again.")
             return {"text": text}
@@ -626,7 +669,7 @@ class Speech:
                 phrase = (
                     self.draft
                     if size == self.decoded
-                    else transcribe(self.pending[:size], self.language)
+                    else transcribe(self.pending[:size], self.language, self.server)
                 )
                 calls += int(size != self.decoded)
                 if phrase is None:
@@ -638,13 +681,13 @@ class Speech:
                 self.draft = ""
                 self.decoded = 0
         if self.pending and len(self.pending) != self.decoded:
-            self.draft = transcribe(self.pending, self.language)
+            self.draft = transcribe(self.pending, self.language, self.server)
             self.decoded = len(self.pending)
             calls += 1
         if op == "finish" and (self.rejected or self.draft is None):
             # A fragment at a streaming boundary can be ambiguous even when
             # the whole utterance is clear. Retry only a split recording.
-            full = transcribe(self.previous_pcm + self.pending, self.language) if self.previous_pcm and (
+            full = transcribe(self.previous_pcm + self.pending, self.language, self.server) if self.previous_pcm and (
                 self.pending or self.committed
             ) else None
             self.reset()
@@ -663,11 +706,16 @@ class Speech:
 
 def main():
     mode = sys.argv[1]
-    speech = Speech()
+    speech = None
     for line in sys.stdin:
         try:
             cmd = json.loads(line)
             if mode == "speech":
+                if speech is None:
+                    try:
+                        speech = Speech(speech_server.load(Path(sys.argv[2])) if len(sys.argv) > 2 else None)
+                    except (OSError, KeyError, AttributeError, TypeError, ValueError) as exc:
+                        raise StudioError("Check endpoint and model in speech-server.json.") from exc
                 result = speech.handle(cmd)
             elif mode == "cleanup":
                 result = {"text": cleanup_text(cmd["text"],cmd.get("style"))}

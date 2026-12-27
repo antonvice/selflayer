@@ -21,7 +21,7 @@
     <button type="button" id="undo-profile" hidden title="Restore this profile’s previous prompt and model">Undo edit</button></div>
     <div id="add-profile" class="profile-controls" hidden><label>Name<input id="profile-name" maxlength="40" placeholder="Research"></label>
     <button type="button" id="create-profile" title="Create a profile with the current model and prompt">Create</button></div>
-    <label>Runtime<select id="runtime" title="Choose where questions and screenshots are processed."><option value="studio">Unsloth Studio · Local</option><option value="openrouter">OpenRouter · Cloud</option><option value="gemini">Gemini · Cloud</option><option value="openai">Local server</option></select></label>
+    <label>Runtime<select id="runtime" title="Choose where questions and screenshots are processed."><option value="blazer">Blazer · Local</option><option value="ollama">Ollama · Local</option><option value="studio">Unsloth Studio · Local</option><option value="openrouter">OpenRouter · Cloud</option><option value="gemini">Gemini · Cloud</option><option value="openai">OpenAI-compatible · Local</option></select></label>
     <label id="endpoint-row">Server<input id="endpoint" type="url" spellcheck="false" placeholder="http://127.0.0.1:8080/v1" required title="OpenAI-compatible HTTP server running on this Mac. External addresses are blocked."></label>
     <label>Model<input id="model" list="gemini-models" spellcheck="false" required maxlength="256"></label>
     <datalist id="studio-models"><option value="darrellbest/Qwen3.5-4B-Heretic-GGUF">Qwen3.5 Heretic 4B</option></datalist>

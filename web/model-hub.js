@@ -55,7 +55,7 @@
     if (!model || !runtime || choosing) return;
     ++configVersion; choosing=true;routeOptions();renderDetail();
     try {
-      if (runtime==='gemini') await call('models_select',{model,runtime});
+      if (runtime!=='studio') await call('models_select',{model,runtime});
       else await call('studio_select',{model});
       currentConfig={model,runtime};$('route-note').textContent='Selection saved';
     } catch(e) {$('route-note').textContent=String(e);}

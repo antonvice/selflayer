@@ -315,11 +315,16 @@ pub async fn models_select(
     model: String,
 ) -> Result<(), String> {
     check(&window)?;
+    let preset = match (runtime.as_str(), model.as_str()) {
+        ("blazer", "qwen3.5-4b") => Some("http://127.0.0.1:8080/v1"),
+        ("ollama", "qwen3.5:4b") => Some("http://127.0.0.1:11434/v1"),
+        _ => None,
+    };
     if runtime == "gemini" {
         if !matches!(model.as_str(), "gemini-3.8-flash" | "gemini-3.6-flash" | "gemini-3.1-pro-preview" | "gemini-4-argon") {
             return Err("Choose a Gemini model from the Models menu.".into());
         }
-    } else {
+    } else if preset.is_none() {
         let rows = inventory().await?;
         if !rows
             .iter()
@@ -331,7 +336,9 @@ pub async fn models_select(
     let state = window.state::<ChatState>();
     state.edit_config(|config| {
         config.model = model;
-        if runtime == "gemini" {
+        if let Some(endpoint) = preset {
+            config.endpoint = endpoint.into();
+        } else if runtime == "gemini" {
             config.endpoint.clear();
         }
         config.runtime = runtime;

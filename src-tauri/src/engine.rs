@@ -49,9 +49,12 @@ pub(crate) fn mlx_process(script: &str, mode: &str) -> Result<Process, String> {
 }
 
 pub(crate) fn studio_process(mode: &str) -> Result<Process, String> {
-    let script = setup_script("studio_api.py");
+    studio_worker(mode, None)
+}
+
+fn studio_worker(mode: &str, config: Option<PathBuf>) -> Result<Process, String> {
     let mut cmd = Command::new(if cfg!(target_os="macos") {"/usr/bin/python3"} else {"python3"});
-    cmd.args(["-IB"]).arg(script).arg(mode);
+    cmd.args(["-IB"]).arg(setup_script("studio_api.py")).arg(mode).args(config);
     Process::start_command(cmd)
 }
 
@@ -76,6 +79,10 @@ impl Process {
                 // token confidence. Studio's text endpoint omits both.
                 #[cfg(target_os = "macos")]
                 if let Some(dir) = std::env::var_os("WHISPERPUNK_MODELS") {
+                    let config = PathBuf::from(&dir).with_file_name("speech-server.json");
+                    if config.is_file() {
+                        return studio_worker("speech", Some(config));
+                    }
                     let weights = PathBuf::from(dir).join("nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf");
                     let runner = std::env::current_exe().map_err(|e| e.to_string())?
                         .with_file_name("whisperpunk-nemotron");

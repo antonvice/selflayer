@@ -8,7 +8,7 @@
   let inputsChanged = false, readingInputs = false;
   const copy = text => navigator.clipboard.writeText(text);
   function modelTooltip() {
-    $('local').textContent = config.runtime === 'studio' ? '● Studio' : config.runtime === 'openrouter' ? '● OpenRouter' : config.runtime === 'gemini' ? '● Gemini' : '● Local';
+    $('local').textContent = config.runtime === 'blazer' ? '● Blazer' : config.runtime === 'ollama' ? '● Ollama' : config.runtime === 'studio' ? '● Studio' : config.runtime === 'openrouter' ? '● OpenRouter' : config.runtime === 'gemini' ? '● Gemini' : '● Local';
     $('local').title = config.runtime === 'unsloth'
       ? 'Selflayer MLX · Qwen3.5 9B · 4-bit · stays warm until you switch engines or quit'
       : config.runtime === 'gguf' ? 'Selflayer llama.cpp · Qwen3.5 4B · Q4_K_M · local text and screenshots'
@@ -353,7 +353,8 @@
     const managed=['unsloth','gguf'].includes(engine);
     const cloud=['gemini','openrouter'].includes($('runtime').value);
     const studio=$('runtime').value==='studio';
-    $('model').setAttribute('list', studio ? 'studio-models' : $('runtime').value==='openrouter' ? 'router-models' : 'gemini-models');
+    if (cloud || studio) $('model').setAttribute('list', studio ? 'studio-models' : engine==='openrouter' ? 'router-models' : 'gemini-models');
+    else $('model').removeAttribute('list');
     $('endpoint-row').hidden=managed || cloud || studio;
     $('endpoint').required=!managed && !cloud && !studio;
     $('model').readOnly=managed;
@@ -362,7 +363,14 @@
     else if($('runtime').value==='gemini' && !$('model').value.startsWith('gemini-'))$('model').value='gemini-4-argon';
     else if($('runtime').value==='openrouter' && (!$('model').value.includes('/') || $('model').value.startsWith('mlx-community/')))$('model').value='moonshotai/kimi-k3.1-pro';
   }
-  $('runtime').onchange=runtime;
+  $('runtime').onchange=()=>{
+    const next=$('runtime').value;
+    const preset={blazer:['http://127.0.0.1:8080/v1','qwen3.5-4b'],ollama:['http://127.0.0.1:11434/v1','qwen3.5:4b']};
+    if(next===config.runtime){$('endpoint').value=config.endpoint;$('model').value=config.model;}
+    else if(preset[next])[$('endpoint').value,$('model').value]=preset[next];
+    else if(next==='openai'){$('endpoint').value='';$('model').value='';}
+    runtime();
+  };
   function displayConfig() {
     $('runtime').value=config.runtime || 'studio'; $('endpoint').value=config.endpoint;
     $('model').value=config.model; $('system-prompt').value=config.prompt; modelTooltip(); runtime();

@@ -66,6 +66,11 @@ const {pathToFileURL}=require('node:url');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.getByRole('button',{name:'Train ↗'}).click();assert(calls.some(([c])=>c==='train_open'));
     offline=true;await page.getByRole('button',{name:'Refresh models'}).click();await page.getByText(/showing shared cache/).waitFor();
+    for (const [model,runtime] of [['qwen3.5-4b','blazer'],['qwen3.5:4b','ollama']]) {
+      await page.locator('#chat-model').selectOption(model);
+      await page.waitForFunction(value=>document.getElementById('chat-model').value===value&&!document.getElementById('chat-model').disabled,model);
+      assert.deepEqual(saved,{model,runtime});
+    }
     await page.locator('#chat-model').selectOption('gemini-3.6-flash');await page.getByText('Selection saved').waitFor();
     assert.equal(saved.runtime,'gemini');assert.deepEqual(errors,[]);
     console.log('Model hub passed discovery, quant ratings, stale search, transfer, reopen, exact chat routing, Train, offline Gemini and 360px layout.');

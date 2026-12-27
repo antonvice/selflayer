@@ -10,7 +10,9 @@
 
 **Selflayer is a local-first, all-in-one AI agent harness for macOS.** Dictate into any editor, find the tab you forgot about, or teach Selfie a routine and run it by voice.
 
-**[Install](docs/getting-started.md) · [Learn a workflow](docs/selfie-live.md) · [Build a widget](docs/widgets.md) · [Roadmap](roadmap.md)**
+**[Install](docs/getting-started.md) · [Connect Blazer](docs/providers.md) · [Architecture](docs/components.md) · [Roadmap](roadmap.md)**
+
+[Whisperpunk](https://github.com/antonvice/whisperpunk-dictation) transcribes. [SelfDive](https://github.com/antonvice/selfdive) acts. [Punk Bar](https://github.com/antonvice/punkbar) finds your files, memories and widgets. One app connects all three.
 
 ## Try it
 
@@ -43,6 +45,8 @@ Say **“Learn workflow sunrise”** → **“Open Calculator and type seven plu
 | [Harness](docs/getting-started.md#connect-more) | Streaming chat, screenshots, attachments, projects, Hermes, Telegram, personality, tools and skills |
 | [Workflows](docs/selfie-live.md#teach-a-live-workflow) | Voice replay, schedules, triggers, run history, Gmail triage and order tracking |
 | [Widgets](docs/widgets.md) | Weather, system monitoring and custom dashboards built from prompts and reusable API connections |
-| [Engine](docs/getting-started.md#models) | Model discovery, hardware fit, local inference, fine-tuning and media generation through Unsloth Studio |
+| [Engine](docs/providers.md) | [Blazer](https://github.com/antonvice/blazer) by default, Ollama, local OpenAI-compatible APIs and Unsloth Studio for model discovery, hardware fit, training and media |
+
+**Speech** uses native Nemotron or a configured local server. Blazer transcription is planned.
 
 **Live starts read-only.** Review permissions and the selected AI provider before sharing screen content or files. [Privacy and setup](docs/getting-started.md#permissions) · [MIT](LICENSE) · [Notices](NOTICE.md)

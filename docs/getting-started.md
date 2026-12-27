@@ -24,7 +24,9 @@ python3 -m venv .venv
 .venv/bin/python scripts/setup-models.py
 ```
 
-**For local AI** start [Unsloth Studio](https://unsloth.ai/) Desktop and enable its local API on `127.0.0.1:8888`. With Selflayer in Applications, run the following from the checkout.
+**For chat and Live planning** [start Blazer or choose another local server](providers.md). The [three components](components.md) ship together.
+
+**For Studio features** start [Unsloth Studio](https://unsloth.ai/) Desktop and enable its local API on `127.0.0.1:8888`. With Selflayer in Applications, run the following from the checkout.
 
 ```sh
 ./scripts/Setup\ Models.command --voice

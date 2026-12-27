@@ -182,6 +182,7 @@
       "../scripts/nemotron_decision.py": "setup/nemotron_decision.py",
       "../scripts/gmail_triage.py": "setup/gmail_triage.py",
       "../scripts/workflow_telegram.py": "setup/workflow_telegram.py",
+      "../scripts/speech_server.py": "setup/speech_server.py",
       "../scripts/studio_api.py": "setup/studio_api.py",
       "../scripts/setup_studio.py": "setup/setup_studio.py",
       "../scripts/launcher_files.py": "setup/launcher_files.py",
