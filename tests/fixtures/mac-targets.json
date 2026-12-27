@@ -1,0 +1,130 @@
+{
+  "open_app": [
+    {
+      "name": "Calculator",
+      "bundle_id": "com.apple.calculator",
+      "path": "/System/Applications/Calculator.app"
+    },
+    {
+      "name": "Safari",
+      "bundle_id": "com.apple.Safari",
+      "path": "/Applications/Safari.app"
+    },
+    {
+      "name": "Notes",
+      "bundle_id": "com.apple.Notes",
+      "path": "/System/Applications/Notes.app"
+    }
+  ],
+  "close_app": [
+    {
+      "name": "Calculator",
+      "bundle_id": "com.apple.calculator",
+      "path": "/System/Applications/Calculator.app",
+      "pid": 100,
+      "titles": [
+        "Calculator"
+      ]
+    },
+    {
+      "name": "Safari",
+      "bundle_id": "com.apple.Safari",
+      "path": "/Applications/Safari.app",
+      "pid": 101,
+      "titles": [
+        "invoices",
+        "news"
+      ]
+    }
+  ],
+  "switch_window": [
+    {
+      "name": "Safari",
+      "bundle_id": "com.apple.Safari",
+      "path": "/Applications/Safari.app",
+      "pid": 101,
+      "title": "invoices",
+      "window_id": 1,
+      "frontmost": false
+    },
+    {
+      "name": "Safari",
+      "bundle_id": "com.apple.Safari",
+      "path": "/Applications/Safari.app",
+      "pid": 101,
+      "title": "news",
+      "window_id": 2,
+      "frontmost": false
+    },
+    {
+      "name": "Notes",
+      "bundle_id": "com.apple.Notes",
+      "path": "/System/Applications/Notes.app",
+      "pid": 102,
+      "title": "shopping list",
+      "window_id": 3,
+      "frontmost": true
+    }
+  ],
+  "previous_window": {
+    "name": "Safari",
+    "bundle_id": "com.apple.Safari",
+    "path": "/Applications/Safari.app",
+    "pid": 101,
+    "title": "invoices",
+    "window_id": 1,
+    "frontmost": false
+  },
+  "switch_tab": [
+    {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "path": "/Applications/Google Chrome.app",
+      "pid": 104,
+      "browser_window_id": "10",
+      "tab_id": "20",
+      "tab_index": 1,
+      "title": "GitHub \u2013 Whisperpunk",
+      "url": "https://github.com/antonvice/selflayer",
+      "frontmost": true
+    },
+    {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "path": "/Applications/Google Chrome.app",
+      "pid": 104,
+      "browser_window_id": "10",
+      "tab_id": "21",
+      "tab_index": 2,
+      "title": "YouTube",
+      "url": "https://www.youtube.com",
+      "frontmost": false
+    }
+  ],
+  "close_tab": [
+    {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "path": "/Applications/Google Chrome.app",
+      "pid": 104,
+      "browser_window_id": "10",
+      "tab_id": "20",
+      "tab_index": 1,
+      "title": "GitHub \u2013 Whisperpunk",
+      "url": "https://github.com/antonvice/selflayer",
+      "frontmost": true
+    },
+    {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "path": "/Applications/Google Chrome.app",
+      "pid": 104,
+      "browser_window_id": "10",
+      "tab_id": "21",
+      "tab_index": 2,
+      "title": "YouTube",
+      "url": "https://www.youtube.com",
+      "frontmost": false
+    }
+  ]
+}

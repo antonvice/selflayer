@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-view="settings"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selflayer</title><link rel="stylesheet" href="selflayer.css"><link rel="stylesheet" href="connections.css"></head>
+<body>
+<main id="settings">
+  <header><div class="mark" aria-hidden="true"></div><h1>Selflayer</h1><div class="language-control"><select id="language" aria-label="Speech languages" aria-describedby="language-hint"><option value="en_ru">EN + RU</option><option value="en">EN</option><option value="ru">RU</option></select><span id="language-hint" class="tooltip" role="tooltip">Automatically recognize English or Russian. Choose EN or RU to force one language.</span></div></header>
+  <nav id="settings-nav" aria-label="Selflayer sections">
+    <a id="guide-tab" href="#guide">Guide</a>
+    <a id="shortcuts-tab" href="#shortcuts">Shortcuts</a>
+    <a id="actions-tab" href="#actions">Voice actions</a>
+    <a id="connections-tab" href="#connections">Access</a>
+    <a id="preferences-tab" href="#preferences">Settings</a>
+  </nav>
+  <section id="guide-panel" class="settings-panel" aria-label="Usage guide">
+    <div id="guide-browse">
+      <div class="guide-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="guide-search" type="search" aria-label="Search the guide" placeholder="Search the guide…" autocomplete="off">
+      </div>
+      <p id="guide-empty" role="status" hidden>No topics found.</p>
+      <div class="guide-grid">
+        <button type="button" class="guide-card guide-card-primary" data-topic="search" aria-controls="guide-article-search">
+          <span class="guide-glyph" aria-hidden="true">⌘</span>
+          <span><strong>Search &amp; launch</strong><small>Results, scopes, and ⌘K</small></span>
+          <kbd id="guide-home-key" aria-hidden="true">⌘ Space</kbd>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="saved" aria-controls="guide-article-saved">
+          <span class="guide-glyph" aria-hidden="true">☆</span>
+          <span><strong>Saved items</strong><small>Notes, links, and clips</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="voice" aria-controls="guide-article-voice">
+          <span class="guide-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg></span>
+          <span><strong>Dictation</strong><small>Voice and hands-free</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="ai" aria-controls="guide-article-ai">
+          <span class="guide-glyph" aria-hidden="true">✧</span>
+          <span><strong>Ask AI</strong><small>Chat, files, screenshots</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="workflows" aria-controls="guide-article-workflows">
+          <span class="guide-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8m0-4h10M6 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 1 1 0-5M6 16a2.5 2.5 0 1 1 0 5 2.5 2.5 0 1 1 0-5M18.5 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 1 1 0-5"/></svg></span>
+          <span><strong>Workflows</strong><small>Schedules and run history</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="engine" aria-controls="guide-article-engine">
+          <span class="guide-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+          <span><strong>Engine &amp; Harness</strong><small>Models, tools, and skills</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="guide-card" data-topic="setup" aria-controls="guide-article-setup">
+          <span class="guide-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h5m4 0h9M3 16h10m4 0h4M8 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg></span>
+          <span><strong>Setup</strong><small>Permissions and Chrome</small></span>
+          <span class="guide-next" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div id="guide-reader" hidden>
+      <button id="guide-back" type="button"><span aria-hidden="true">‹</span> All topics</button>
+      <article id="guide-article-search" class="guide-article" aria-labelledby="guide-title-search" hidden>
+        <h2 id="guide-title-search" tabindex="-1">Punk Bar</h2>
+        <ul>
+          <li>Open with <kbd id="guide-launcher-key">⌘ Space</kbd>. Find apps, people, files, Chrome tabs, and chats.</li>
+          <li>Use <kbd>↑</kbd> <kbd>↓</kbd> to select and <kbd>Return</kbd> to open or copy. Press <kbd>⌘ K</kbd> for actions like Finder reveal, attach, favorite, and alias.</li>
+          <li>Try <code>Files:</code>, <code>Tabs:</code>, <code>Contacts: Alex</code>, or <code>Recent:</code>. Paste a web URL and press Return to open it.</li>
+          <li>Browse <code>Settings:</code> and <code>Layouts:</code>. Start a timer with <code>timer 10m</code> or cancel it in <code>Timers:</code>.</li>
+          <li>Select a desktop command, tool or widget, press ⌘K, and choose Assign global hotkey. Manage bindings in <code>Hotkeys:</code>.</li>
+          <li>Translate offline with <code>tr: investigate</code> or <code>translate: расследовать</code>. English and Russian switch automatically. Use ↑ ↓ to select and Return to copy.</li>
+          <li>Try <code>5 km to miles</code>. Copy the answer to save it under <code>Calculations:</code>. Use <code>Tools:</code> to find local commands.</li>
+        </ul>
+      </article>
+      <article id="guide-article-saved" class="guide-article" aria-labelledby="guide-title-saved" hidden>
+        <h2 id="guide-title-saved" tabindex="-1">Saved items</h2>
+        <ul>
+          <li>Add a favorite or set an alias from a result’s Actions. Favorites appear below the home cards.</li>
+          <li>Open Actions from home to save a URL, file path, or reusable text. Find it by name or use <code>Quicklinks:</code> or <code>Snippets:</code>.</li>
+          <li>Tap ⌥ + Right ⌘, release and say <strong>“Remember”</strong> followed by a fact, or type <code>note: …</code> and press Return. Search Punk Bar in your own words, or use <code>memory: …</code> for memories only. Open <code>memory:</code> for recent notes and connections.</li>
+          <li>Type <code>Notes:</code> to search note titles and text. Use ⌘K to create one, or Return to edit it.</li>
+          <li>Add <code>{query}</code> to a quicklink URL to have it prompt for a search term. In snippets, use <code>{{date}}</code> and <code>{{time}}</code> for today’s values.</li>
+          <li>For clipboard history, type <code>Clipboard:</code> and choose retention in Actions. Capture is off by default. Turning it off clears the history.</li>
+        </ul>
+      </article>
+      <article id="guide-article-voice" class="guide-article" aria-labelledby="guide-title-voice" hidden>
+        <h2 id="guide-title-voice" tabindex="-1">Dictation and voice actions</h2>
+        <ul>
+          <li>Hold <kbd id="guide-dictation-key">Right ⌘</kbd>, speak, and release to paste. Press <kbd>Esc</kbd> to cancel.</li>
+          <li>Search for <strong>Copy last dictation</strong> or <strong>Paste here</strong> to recover your last take before quitting Selflayer.</li>
+          <li>Tap <kbd>⌥ + Right ⌘</kbd> and release. Speak when the wave appears. Pause briefly between requests. Live keeps listening and runs them in order. Tap again, press <kbd>Esc</kbd> or say “Stop listening” to stop and clear the queue.</li>
+          <li>Say “Wait” to interrupt pending Live steps. Try “Wait, actually, the other tab” in a two-tab browser window. Actions already performed stay in effect.</li>
+          <li>Say “Learn workflow research”, then “Find the tab about neuroscience” and “Scroll to sources”. Say “Finish workflow” to review, then “Save workflow”. Try “Run workflow research with robotics” or “List workflows”.</li>
+          <li>Ask “What does this window show?” or “Что на экране?” Selfie reads the focused window locally and answers in the pill.</li>
+          <li>Type <code>widget: local weather and upcoming meetings</code> in Punk Bar. Preview, save, then find it by name. Select Show on island hover to pin it.</li>
+          <li>Hover just below the camera for local weather. Choose Edit to change the location, temperature units or widget. Selfie appears inside the island during dictation and Live.</li>
+          <li>On multi-step tasks, use <strong>Pause</strong> on the island or say “pause task”. Ask “task status”, then say “resume task” in the same window and tab within 15 minutes, or “cancel task”. A step with an uncertain outcome never retries automatically.</li>
+          <li>По-русски можно сказать «пауза», «статус задачи», «продолжи задачу» или «отмени задачу».</li>
+          <li>Try “Open Calculator and type two plus four” or “Switch to Chrome, select the second tab and summarize this page.”</li>
+          <li>Ask “What can I click?” to bring Chrome forward. Then try “Click Show details” or “Focus the Search field”. Hold Right ⌘ to dictate into it.</li>
+          <li>Try “Find the tab that talks about neuroscience”, “Scroll to the sources”, then “Run Reality Check”. Follow up with “Save both links to Notes” or “Draft a LinkedIn post”. Say “Generate an image” for a loaded Studio image model, or save the built-in cover. Review and publish in LinkedIn.</li>
+          <li>Try “Center this window”, “Окно по центру”, “Scroll down” or “Focus search”. See <a href="#actions">more examples</a>.</li>
+        </ul>
+      </article>
+      <article id="guide-article-ai" class="guide-article" aria-labelledby="guide-title-ai" hidden>
+        <h2 id="guide-title-ai" tabindex="-1">Ask AI and attach context</h2>
+        <ul>
+          <li>Type a question in Punk Bar and press <kbd>Tab</kbd>, or say “Ask chat…” in Selfie Live to use your selected chat model.</li>
+          <li>Capture a region to ask about it now, or queue it for your next “Ask chat…” request. Find both commands under <a href="#shortcuts">Shortcuts</a>.</li>
+          <li>Attach files or tabs from Actions. Use Shift-click or Shift-arrow to select up to four. Hide and reopen chat to continue the conversation, or use New chat to start fresh.</li>
+        </ul>
+      </article>
+      <article id="guide-article-workflows" class="guide-article" aria-labelledby="guide-title-workflows" hidden>
+        <h2 id="guide-title-workflows" tabindex="-1">Workflows</h2>
+        <ul>
+          <li><button id="guide-live-workflows" type="button">Open Live workflows</button> to learn by voice or create, edit and delete saved commands.</li>
+          <li>Type <code>Workflows:</code> to check the last outcome and next run. Actions offers Run now where available.</li>
+          <li>Open Workflows and choose New task to schedule an AI prompt. Set a time and model, then read its answer in Run history.</li>
+          <li>Choose Tool workflow to describe a trigger and action. Review the proposed steps before applying the draft.</li>
+        </ul>
+      </article>
+      <article id="guide-article-engine" class="guide-article" aria-labelledby="guide-title-engine" hidden>
+        <h2 id="guide-title-engine" tabindex="-1">Engine and Harness</h2>
+        <ul>
+          <li>Open Engine to find Hugging Face models, compare quantizations for this Mac, choose a chat model, or train.</li>
+          <li>In Train, open Data recipes to preview rows and build a dataset. Choose Use for training, choose a fine-tuning method, and follow the result in Runs.</li>
+          <li>Use Harness to edit AI profiles, revisit chats, and manage tools.</li>
+        </ul>
+      </article>
+      <article id="guide-article-setup" class="guide-article" aria-labelledby="guide-title-setup" hidden>
+        <h2 id="guide-title-setup" tabindex="-1">Permissions and setup</h2>
+        <ul>
+          <li>Use <a href="#preferences">Settings</a> to check Microphone and Accessibility, change dictation language, or connect Chrome for tab search.</li>
+          <li>Open <a href="#connections">Permissions &amp; Connections</a> to grant Calendar or Contacts access, check Telegram and test your tools.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section id="connections-panel" class="settings-panel" aria-labelledby="access-title" hidden>
+    <div class="access-head">
+      <div><h2 id="access-title">Permissions &amp; Connections</h2><small id="access-summary">Checking access…</small></div>
+      <button id="access-refresh" title="Refresh status without requesting access">Refresh</button>
+    </div>
+    <div id="access-filters" role="group" aria-label="Show access for">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="mac">Mac</button>
+      <button data-filter="services">Services</button>
+      <button data-filter="tools">Tools</button>
+      <button data-filter="attention">Needs attention</button>
+    </div>
+    <div id="access-report" role="status" hidden></div>
+    <div id="access-list"></div>
+    <div id="access-catalog">
+      <div><strong>Hermes tools</strong><button id="catalog-load">Check tools</button></div>
+      <small id="catalog-info">Inspect the installed toolsets without running any tools.</small>
+      <input type="search" id="catalog-search" placeholder="Find a tool or toolset" aria-label="Find Hermes tools" hidden>
+      <div id="catalog-rows"></div>
+    </div>
+  </section>
+  <div id="preferences-panel" class="settings-panel" hidden>
+  <a class="access-link" href="#connections">Permissions &amp; Connections <span>Review access →</span></a>
+  <section class="controls" aria-label="Dictation preferences">
+    <div class="row">
+      <button class="info" aria-label="About S1 cleanup" aria-describedby="cleanup-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg><span id="cleanup-hint" class="tooltip" role="tooltip">Use the local S1 model to polish dictation before pasting. Mac actions bypass cleanup.</span></button>
+      <label for="cleanup">S1 cleanup</label><input id="cleanup" type="checkbox" role="switch" aria-describedby="cleanup-hint">
+    </div>
+  </section>
+  <div class="row tab-setup"><label for="app-style">Adapt S1 to the active app</label><input id="app-style" type="checkbox" role="switch"></div>
+  <small class="style-help">Polish email, keep chats casual and leave code and terminal dictation verbatim.</small>
+  <div class="row tab-setup"><label for="live-glass">Live refraction</label><input id="live-glass" type="checkbox" role="switch" aria-describedby="glass-help"></div>
+  <small class="style-help" id="glass-help">Uses Screen Recording behind Punk Bar and the expanded island. Frames stay on this Mac and aren’t saved. macOS may show its capture indicator.</small>
+  <fieldset id="autonomy"><legend>Selfie Live · Autonomy</legend>
+    <label><input type="radio" name="autonomy" value="read_only"><span>Read only<small>Inspect and navigate. Block changes.</small></span></label>
+    <label><input type="radio" name="autonomy" value="ask_changes"><span>Ask for changes<small>Approve writes and deletes.</small></span></label>
+    <label><input type="radio" name="autonomy" value="ask_deletes"><span>Ask for deletes<small>Allow writes automatically.</small></span></label>
+    <label><input type="radio" name="autonomy" value="full"><span>Approve all<small>Include deletes. Inferred clicks still ask.</small></span></label>
+  </fieldset>
+  <div class="row tab-setup"><label for="connect-tabs">Open-tab search</label><button id="connect-tabs" title="Register the local Chrome bridge and show the extension folder in Finder. Choose sites with the extension button.">Connect Chrome…</button></div>
+  <div class="row tab-setup"><label for="chrome-access">Selfie Live</label><button id="chrome-access" title="Check Accessibility and request permission for Chrome tab switching. No extension required.">Check Chrome access</button></div>
+  <small id="tabs-status" role="status" hidden></small>
+  <div id="message" role="status"><span class="dot" aria-hidden="true"></span><span id="status-message">Preparing model…</span><button id="retry" hidden aria-label="Retry speech model" title="Retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M19 11a7 7 0 1 0-1 7"/></svg></button></div>
+  <div id="permission" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="10" r="4"/><path d="m11 13 8 8m-4-4 3-3m-6 0 3-3"/></svg><span>Permissions needed</span><button id="allow" aria-describedby="permission-hint">Enable ↗</button><span id="permission-hint" class="tooltip" role="tooltip">Allow Accessibility for the shortcut and paste, and Microphone access for recording.</span></div>
+  </div>
+  <section id="actions-panel" class="settings-panel" aria-labelledby="actions-title" hidden>
+    <div class="panel-heading">
+      <h2 id="actions-title">Voice actions</h2>
+      <kbd title="Release both keys, then speak">Tap ⌥ + Right ⌘</kbd>
+    </div>
+    <dl class="examples" aria-label="Supported commands">
+      <div><dt>Help</dt><dd title="Also works with «Покажи команды» and «Покажи сочетания клавиш».">“What can I say?” · “Show shortcuts” · “Show guide”</dd></div>
+      <div><dt>Apps</dt><dd>“Open Mail” · “Quit Calculator”</dd></div>
+      <div><dt>Windows</dt><dd>“Switch to invoices” · “Go back”</dd></div>
+      <div><dt>Preview</dt><dd title="Покажи вкладку Доставка · Use the arrow keys to choose a result.">“Search my tabs for shipping” · Return to open</dd></div>
+      <div><dt>Tabs</dt><dd>“Find the YouTube tab” · “Close the current tab”</dd></div>
+      <div><dt>Finder</dt><dd>“Search Finder for invoices”</dd></div>
+      <div><dt>Sound</dt><dd>“Mute sound”</dd></div>
+      <div><dt>Brightness</dt><dd title="Sets main-display brightness to minimum or maximum.">“Screen off” · “Screen on”</dd></div>
+    </dl>
+  </section>
+  <section id="shortcuts-panel" class="settings-panel" aria-labelledby="shortcuts-title" hidden>
+    <div class="panel-heading"><h2 id="shortcuts-title">Shortcuts</h2><kbd title="Control captures the whole main display on either screenshot shortcut.">Add ⌃ for full screen</kbd></div>
+    <div class="shortcut-groups">
+      <div class="shortcut-group">
+        <h3 class="guide-section-title">Voice and dictation</h3>
+        <dl class="controls shortcut-list">
+          <div class="row"><dt>Record &amp; paste</dt><dd>Hold <button id="shortcut" title="Change the dictation shortcut" aria-label="Change dictation shortcut">Right ⌘</button></dd></div>
+          <div class="row"><dt>Selfie Live</dt><dd>Tap <kbd title="Hold Option, tap Right Command, release both and speak. Esc cancels.">⌥ + Right ⌘</kbd></dd></div>
+          <div class="row"><dt>Cancel recording</dt><dd><kbd>Esc</kbd></dd></div>
+        </dl>
+      </div>
+      <div class="shortcut-group">
+        <h3 class="guide-section-title">Chat and capture</h3>
+        <dl class="controls shortcut-list">
+          <div class="row" title="Keeps the current conversation."><dt>Show / hide chat</dt><dd><kbd>⌃⌥⌘ Space</kbd></dd></div>
+          <div class="row" title="Cycle AI profiles without opening a window. The menu bar shows the active profile."><dt>Next AI profile</dt><dd><kbd id="profile-key">⌃⌥⌘ P</kbd></dd></div>
+          <div class="row" title="Start fresh and clear the queued screenshot. Previous chats stay in History and launcher search."><dt>New chat</dt><dd><kbd id="new-chat-key">⌃⌥⌘ N</kbd></dd></div>
+          <div class="row"><dt>Screenshot → AI</dt><dd><kbd id="capture-key-answer" title="Select a region and send it">⌘ S</kbd> · <kbd id="capture-key-full_answer" title="Capture and send the main display">⌃⌘ S</kbd></dd></div>
+          <div class="row"><dt title="Use Selfie Live and start with “Ask chat…”">Screenshot for “Ask chat”</dt><dd><kbd id="capture-key-voice" title="Queue a region for your next “Ask chat…” request">⇧⌘ S</kbd> · <kbd id="capture-key-full_voice" title="Queue the main display for your next “Ask chat…” request">⌃⇧⌘ S</kbd></dd></div>
+        </dl>
+      </div>
+      <div class="shortcut-group">
+        <h3 class="guide-section-title">Punk Bar</h3>
+        <dl class="controls shortcut-list">
+          <div class="row"><dt>Search apps, files &amp; chats</dt><dd><kbd id="launcher-key" title="Enter opens a result or resumes a chat · ⌘Enter reveals a file in Finder · ⇧⌘Enter shows 50 · ⇧⌥⌘Enter attaches selected documents · Shift-click or Shift-arrow selects several · Tab asks AI">⌘ Space</kbd></dd></div>
+          <div class="row" title="Show secondary actions for the selected Punk Bar result"><dt>Punk Bar actions</dt><dd><kbd>⌘ K</kbd></dd></div>
+          <div class="row" title="In search, Shift-click or use Shift with the arrow keys to select up to four files. Remove a file in chat before sending."><dt>Attach search results</dt><dd><kbd>⇧⌥⌘ Return</kbd></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+<aside id="island" hidden aria-label="Dictation">
+  <div class="plasma" aria-hidden="true"><span class="orb-field"><span class="orb-current"></span></span></div>
+  <svg class="processing-border" aria-hidden="true" focusable="false">
+    <rect class="orbit-tail" x="1.5" y="1.5" rx="23" pathLength="100"/>
+    <rect class="orbit-tip" x="1.5" y="1.5" rx="23" pathLength="100"/>
+  </svg>
+  <p id="transcript" aria-live="off" aria-label="Dictation text">Dictating…</p>
+  <span id="hud-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+</aside>
+<script src="hud.js"></script>
+<script src="keybind.js"></script>
+<script src="connections.js"></script>
+<script src="app.js"></script>
+</body></html>

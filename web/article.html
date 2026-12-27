@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selflayer · Article studio</title>
+<link rel="stylesheet" href="article.css"><script defer src="article.js"></script>
+</head>
+<body>
+<header><div><div class="eyebrow"><i></i> SELFIE LIVE</div><h1>LinkedIn draft</h1></div>
+<button id="report">Open local report ↗</button></header>
+<main>
+<section>
+<div class="row"><h2>Post</h2><small id="writer"></small></div>
+<textarea id="draft" aria-label="Edit LinkedIn draft" spellcheck="true" placeholder="Preparing your draft…"></textarea>
+<div class="row"><small id="count"></small><button id="copy">Copy text</button></div>
+</section>
+<section>
+<div class="row"><h2>Cover image</h2><small>1200 × 1200</small></div>
+<canvas width="1200" height="1200" aria-label="Article headline graphic"></canvas>
+<div class="row"><select id="style" aria-label="Cover style"><option>Twilight</option><option>Lagoon</option><option>Ember</option></select><button id="image">Save PNG ↓</button></div>
+<p id="summary"></p>
+<p id="sources"></p>
+</section>
+</main>
+<footer><span role="status" id="status">Save the PNG, then paste your draft and attach the image in LinkedIn.</span>
+<button id="linkedin">Copy &amp; open LinkedIn ↗</button></footer>
+</body></html>

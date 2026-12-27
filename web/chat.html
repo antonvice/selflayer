@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-view="chat"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selflayer Response</title><link rel="stylesheet" href="selflayer.css"></head>
+<body><main id="chat">
+  <header id="drag" aria-label="Drag response window">
+    <button id="drag-handle" title="Drag window" aria-label="Drag window"><svg viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/></svg></button>
+    <h1 title="Capture protection varies by screen sharing app. Share a specific window or browser tab to keep Selflayer outside it.">AI Response</h1>
+    <nav aria-label="Response controls">
+      <button id="history-toggle" title="Search saved chats" aria-label="Chat history" aria-expanded="false" aria-controls="history-panel"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7M3 5v6h6M12 7v5l3 2"/></svg></button>
+      <button id="capture" title="Capture and answer · ⌘ S" aria-label="Capture screenshot"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 8h8v8H8Z"/></svg></button>
+      <button id="clear" title="New chat · ⌃⌥⌘ N · previous chats stay in History" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="settings-toggle" title="Model and system prompt" aria-label="Model settings" aria-expanded="false" aria-controls="connection"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
+      <button id="hide" title="Hide · ⌃⌥⌘ Space · Escape" aria-label="Hide response"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+    </nav>
+  </header>
+  <section id="history-panel" hidden aria-label="Saved chats">
+    <input id="history-query" type="search" aria-label="Search saved chats" placeholder="Search chats…" maxlength="256" autocomplete="off">
+    <div id="history-list"></div><p id="history-empty" role="status" hidden></p>
+  </section>
+  <form id="connection" hidden aria-label="Model settings">
+    <div class="profile-controls"><label>AI profile<select id="profiles" title="Changes the prompt and model for the next question. The current chat stays open."><option>Coding</option></select></label>
+    <button type="button" id="undo-profile" hidden title="Restore this profile’s previous prompt and model">Undo edit</button></div>
+    <div id="add-profile" class="profile-controls" hidden><label>Name<input id="profile-name" maxlength="40" placeholder="Research"></label>
+    <button type="button" id="create-profile" title="Create a profile with the current model and prompt">Create</button></div>
+    <label>Runtime<select id="runtime" title="Choose where questions and screenshots are processed."><option value="studio">Unsloth Studio · Local</option><option value="openrouter">OpenRouter · Cloud</option><option value="gemini">Gemini · Cloud</option><option value="openai">Local server</option></select></label>
+    <label id="endpoint-row">Server<input id="endpoint" type="url" spellcheck="false" placeholder="http://127.0.0.1:8080/v1" required title="OpenAI-compatible HTTP server running on this Mac. External addresses are blocked."></label>
+    <label>Model<input id="model" list="gemini-models" spellcheck="false" required maxlength="256"></label>
+    <datalist id="studio-models"><option value="darrellbest/Qwen3.5-4B-Heretic-GGUF">Qwen3.5 Heretic 4B</option></datalist>
+    <datalist id="router-models"><option value="moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</option><option value="anthropic/claude-opus-5.5">Claude Opus 5.5</option><option value="anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</option></datalist>
+    <datalist id="gemini-models"><option value="gemini-4-argon">Strongest · Argon</option><option value="gemini-3.1-pro-preview">Pro</option><option value="gemini-3.8-flash">Fast · Flash</option><option value="gemini-3.6-flash">Flash · Stable</option></datalist>
+    <label>Prompt<textarea id="system-prompt" rows="4" maxlength="8000" title="Your reusable coding instructions. Screenshots stay source material."></textarea></label>
+    <button id="open-models" type="button" title="Browse installed models or search Hugging Face">Models…</button>
+    <button id="dictation-settings" type="button" title="Open dictation preferences">Dictation settings…</button>
+    <button class="save" type="submit" title="Save model settings">Save</button>
+  </form>
+  <section id="messages" aria-label="Response" tabindex="0">
+    <details id="transcript" hidden><summary title="Read this chat’s questions and earlier answers">Conversation</summary>
+      <button type="button" id="older-turns" hidden>Earlier messages</button><div id="past-turns"></div>
+    </details>
+    <div id="empty"><dl><div><dt>Say “Ask chat…”</dt><dd><kbd>Tap ⌥ + Right ⌘</kbd></dd></div><div><dt>Ask about a region</dt><dd><kbd id="capture-key-empty">⌘ S</kbd></dd></div></dl></div>
+    <article id="response" class="message assistant" aria-label="Assistant response" hidden></article>
+  </section>
+  <section id="attachment" hidden aria-label="Screenshot attachment">
+    <img id="thumbnail" alt="Selected screenshot" width="54" height="42">
+    <details><summary id="attachment-label" title="Review the image before sending">Screenshot</summary><img id="screenshot-preview" alt="Screenshot to send to the local model"></details>
+    <button id="remove-attachment" title="Remove screenshot" aria-label="Remove screenshot">×</button>
+  </section>
+  <div id="voice-screenshot" hidden>
+    <span role="status">Say “Ask chat…”</span><kbd>⌥ + Right ⌘</kbd>
+    <button id="remove-voice-screenshot" type="button" title="Remove queued screenshot" aria-label="Remove queued screenshot">×</button>
+  </div>
+  <div id="file-chips" role="group" aria-label="Staged documents" hidden></div>
+  <form id="composer">
+    <label class="sr-only" for="question">Ask or follow up</label><textarea id="question" rows="1" placeholder="Ask a question…" maxlength="12000" title="Enter to send · Shift+Enter for a new line · up to two recent screenshots stay in context"></textarea>
+    <button id="send" type="submit" title="Send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    <button id="stop" type="button" hidden title="Stop generation" aria-label="Stop generation"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+  </form>
+  <footer><span id="local" title="Chat history is saved on this Mac">● Local</span><span id="notice" role="status" aria-live="polite"></span><span id="elapsed" aria-live="off"></span><details id="shortcut-help"><summary title="Keyboard shortcuts" aria-label="Keyboard shortcuts">⌨</summary><div role="tooltip">Show / hide chat <kbd>⌃⌥⌘ Space</kbd><br>Next AI profile <kbd id="help-profile-key">⌃⌥⌘ P</kbd><br>New chat <kbd id="help-new-chat-key">⌃⌥⌘ N</kbd><br>Screenshot → AI <kbd id="capture-key-answer">⌘ S</kbd><br>Full screen → AI <kbd id="capture-key-full_answer">⌃⌘ S</kbd><br>Screenshot for voice <kbd id="capture-key-voice">⇧⌘ S</kbd><br>Full screen for voice <kbd id="capture-key-full_voice">⌃⇧⌘ S</kbd><br>Dictate <kbd id="help-dictation-key">Hold Right ⌘</kbd><br>Selfie Live <kbd>Tap ⌥ + Right ⌘</kbd> · Say “Ask chat…”<br>Hide <kbd>Escape</kbd><br>Send <kbd>Enter</kbd><br>New line <kbd>⇧ Enter</kbd></div></details></footer>
+</main><span id="chat-announcement" class="sr-only" role="status" aria-live="polite"></span><script src="vendor/prism.js"></script><script src="chat-render.js"></script><script src="chat-hit.js"></script><script src="keybind.js"></script><script src="chat.js"></script></body></html>

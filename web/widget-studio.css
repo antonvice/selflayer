@@ -1,0 +1,101 @@
+#gallery>.compose-box,#my-widgets,#gallery h2{grid-column:1/-1}
+#gallery h2{font-size:15px;margin:12px 0 0;letter-spacing:-.3px}
+#gallery .compose-box{margin:0;padding:18px 20px;border-radius:21px;background:var(--card);box-shadow:var(--glass-edge),var(--lift)}
+.compose-box label,.studio-tools label{font-size:14px;font-weight:600;letter-spacing:-.25px;display:block;margin-bottom:9px}
+.compose-box>div,.studio-submit,.studio-save,#widget-place,#block-list>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#quick-build input,#builder :is(textarea,input:not([type=checkbox])){padding:10px 12px;font:inherit;line-height:1.45;color:var(--text);border-radius:12px;border:1px solid var(--line);background:var(--control);min-width:0;width:100%;flex:1}
+#quick-build input{font-size:15px}
+#builder textarea{display:block;resize:vertical;min-height:78px;max-height:210px}
+#builder textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.order-shell button.studio-primary:not(.order-card){background:#5942bc;color:white;font-weight:600;padding:9px 14px;border-radius:12px;white-space:nowrap;box-shadow:inset 0 1px #ffffff40}
+.order-shell button.studio-primary:not(.order-card):hover{background:#6d52d1}
+#my-widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:10px}
+#my-widgets button{display:grid;gap:5px;text-align:left;padding:16px;border-radius:16px;background:var(--card);min-width:0}
+#my-widgets button:hover{background:var(--hover)}
+#my-widgets strong{font-size:16px;overflow-wrap:anywhere}
+#my-widgets span{color:var(--muted)}
+#my-widgets small{color:var(--accent);font-weight:600}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.order-shell .examples button{border-radius:16px;min-height:26px;padding:4px 10px}
+.studio-layout{display:grid;grid-template-columns:minmax(0,1fr) 352px;align-items:start;gap:clamp(18px,4vw,44px);margin-top:16px}
+.studio-display{min-width:0;max-width:352px;width:100%;justify-self:center}
+.studio-tools{min-width:0}
+.studio-tools form{margin:0}
+.studio-submit,.studio-save{margin-top:12px;flex-wrap:wrap}
+.studio-save label{display:flex;align-items:center;gap:5px;font-size:12px}
+.studio-device{background:radial-gradient(ellipse at 0 0,#423460,#18182a 80%);color:white;padding:15px 16px;border-radius:23px;border:1px solid #eeeaff35;box-shadow:0 6px 19px #19163a25}
+.studio-device header{display:flex;justify-content:start;gap:8px;margin-bottom:10px}
+.studio-device header i{width:7px;height:7px;border-radius:50%;background:#6ef6de;box-shadow:0 0 9px #50efe2}
+.studio-device p{color:#d7d5f4;margin:12px 0 4px;font-size:13px}
+#sample-credit{margin:6px auto -6px;font-size:10px;display:block;border:0;background:transparent;color:#d0d8f6}
+#sample-name,#preview-label,#state{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#studio-status{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px}
+#layout-controls{margin-top:20px}
+#block-list{margin-top:10px}
+#block-list>div{gap:4px;padding:5px 0;border-bottom:1px solid var(--line)}
+#block-list span{margin-right:auto;font-weight:500}
+#block-list button{font-size:15px;width:30px;padding:2px;border-radius:50%}
+#city-matches button{display:block;width:100%;text-align:left;margin-top:5px}
+.widget-surface{display:grid;gap:7px;color:#fff;font:13px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;grid-template-columns:minmax(0,1fr)}
+.widget-surface>div:empty{display:none}
+.widget-surface .widget-part:not([data-block="Weather"],[data-block="Hourly"]),.metric-group{padding:11px 12px;background:#ffffff0e;border-radius:14px}
+.widget-part[data-block=Clock]{display:flex;align-items:center;justify-content:space-between}
+.widget-part[data-block=Clock] strong{font-size:23px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.widget-part[data-block=Clock] span{font-size:12px;color:#e0e0fb}
+.widget-part[data-block=Hourly] .forecast>.hours{padding:8px 0;gap:0}
+.widget-part[data-block=Hourly] .hours svg{width:24px}
+.widget-part[data-block=Calendar] b,.widget-part[data-block=Processes] b{color:#a2e4ff}
+.widget-line{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-top:7px}
+.widget-line>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.widget-surface .widget-line small{font-size:11px;color:#d2d4f4;flex:none;max-width:53%}
+.metric-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:9px}
+.widget-metric{display:grid;gap:4px;min-width:0}
+.widget-metric span{color:#d2d4f4;font-size:11px}
+.widget-metric b{font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.widget-metric meter{width:100%;height:8px;accent-color:#8de6dc}
+.widget-metric meter::-webkit-meter-bar{background:#ffffff1a;border:0}
+.widget-metric meter::-webkit-meter-optimum-value{background:#8de6dc}
+#builder .weather-message button{color:white;background:#ffffff17}
+@media(max-width:765px){.studio-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:510px){.compose-box>div{flex-direction:column;align-items:stretch}}
+
+.block-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px}
+.block-actions select{padding:6px 9px;border-radius:10px;border:1px solid var(--line);color:inherit;background:var(--control);font:inherit}
+#widget-form[aria-busy=true] textarea{opacity:.7}
+
+/* API review uses the same modal and materials for the library and the editor. */
+#api{width:min(590px,94vw);max-height:90vh;overflow:auto;color:var(--text);background:var(--surface);border:1px solid var(--edge);box-shadow:0 20px 70px #15133438;border-radius:24px;padding:22px 24px;font-size:14px;overflow-wrap:anywhere}
+#api::backdrop{background:#16113552;backdrop-filter:blur(5px)}
+#api h2{margin:0;font-size:23px;letter-spacing:-.75px}
+#api h3{font-size:13px;letter-spacing:-.15px;margin:20px 0 9px}
+#api label{display:block;font-size:13px;font-weight:550}
+#api input:not([type=checkbox]),#api textarea,#api select{width:100%;display:block;background:var(--control);border:1px solid var(--line);padding:9px 11px;border-radius:11px;color:inherit;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;min-width:0}
+#api textarea{font:13px/1.6 ui-monospace,monospace;resize:vertical;margin-top:7px}
+#api :is(input,textarea,select):focus-visible{outline:2px solid #9578ee;outline-offset:1px}
+#api select,#api label>input{margin-top:6px}
+#api small{display:block;margin-top:4px;line-height:1.45;color:var(--muted);font-size:12px}
+#api-close{border-radius:50%;width:30px;height:30px;font:19px/1 -apple-system,sans-serif;padding:0}
+#api .api-flex,#api footer{display:flex;gap:10px;align-items:center;margin-top:10px}
+#api .api-flex>label,#api .api-flex>div,#api-suggestions>.api-flex button{flex:1;min-width:0}
+#api footer{margin-top:20px;justify-content:space-between}
+#api footer small{margin:0}
+#api #api-back{margin:10px 0 0;padding:0;background:none;border:0;color:var(--accent)}
+#api-suggestions>.api-flex button{display:flex;gap:11px;align-items:center;padding:13px;text-align:left;border-radius:16px;font-size:14px;font-weight:600}
+#api-suggestions i{display:grid;place-items:center;width:36px;height:36px;font:600 20px -apple-system,sans-serif;background:#ec994421;color:#ce7311;border-radius:12px}
+#api-plane i{background:#608eff20;color:#567be0}
+#api-suggestions button small{font-weight:400;margin-top:0}
+#api-results>div,#api-fields{max-height:min(35vh,310px);overflow:auto;margin-top:8px;border-radius:12px;background:var(--card)}
+#api-results>div>*{display:block;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;font-size:13px}
+#api-results button small{overflow-wrap:anywhere;white-space:normal}
+#api-saved .api-flex{padding:12px 0;border-top:1px solid var(--line)}
+#api-saved .danger{color:#df485c}
+#api-fields>div{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:11px;padding:10px 12px}
+#api-fields>div:has(:checked){background:#8873ec12}
+#api-fields input[type=checkbox]{accent-color:#6649d3;width:16px;height:16px;margin:0}
+#api-fields span,#api-fields small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#api-fields small{font:11px ui-monospace,monospace}
+#api-message:not(:empty){font-size:13px;padding:10px 13px;border-radius:10px;background:#ad86ef19;margin-top:12px}
+.widget-part[data-block^="api-"]>b{color:#a2e4ff}
+.widget-part[data-block^="api-"]>small{display:block;color:#c1c0de;font-size:10px;margin-top:9px;overflow-wrap:anywhere}
+.widget-part[data-block^="api-"] strong{font-variant-numeric:tabular-nums;max-width:66%}
+@media(max-width:525px){#api .api-flex,#api footer{flex-wrap:wrap}#api-suggestions>.api-flex button{flex-basis:100%}#api{padding:16px}}

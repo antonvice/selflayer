@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><title>Selfie</title><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="weather.css"><link rel="stylesheet" href="widget-studio.css"></head>
+<body>
+<button id="mascot" hidden aria-label="Show island widget" aria-expanded="false"><span></span></button>
+<main hidden>
+  <header><i></i><strong>Selfie</strong><small id="state"></small><button id="edit" title="Edit island widget">Edit</button><button id="stop" hidden>Stop Live</button></header>
+  <section id="steps" hidden><button id="pause" hidden title="Pause before the next action">Pause</button><p id="label" aria-live="polite"></p><progress></progress>
+    <footer hidden><button id="deny">Cancel</button><button id="allow">Allow once</button></footer>
+  </section>
+  <section id="cards"></section>
+  <button id="source" hidden>Weather by Open-Meteo ↗</button>
+</main>
+<script src="weather.js"></script><script src="widget-catalog.js"></script><script src="companion.js"></script></body></html>

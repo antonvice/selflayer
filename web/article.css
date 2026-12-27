@@ -1,0 +1,18 @@
+:root { color-scheme:light dark; --ink:light-dark(#201f36,#f6f4ff); --sub:light-dark(#625f77,#c0bdd3); --line:light-dark(#2c284521,#ffffff22); --glass:light-dark(#ffffffa8,#ffffff0a); }
+* { box-sizing:border-box }
+body { margin:0; padding:24px 28px; color:var(--ink); background:radial-gradient(ellipse at 85% -10%,#a184ff29,transparent 55%),light-dark(#f4f5fb,#181921); font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif; min-height:100vh; display:flex; flex-direction:column; gap:18px }
+header,footer,.row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.eyebrow { font-size:10px; font-weight:700; letter-spacing:1.65px; color:var(--sub); display:flex; align-items:center; gap:8px }
+i { display:block; width:13px; height:13px; border-radius:100%; background:radial-gradient(circle at 30% 24%,white,#9bc8ff 23%,#965df3 55%,#eb86df 85%); box-shadow:0 0 10px #995cff60 }
+h1,h2,p { margin:0 } h1 { font-size:26px; letter-spacing:-.7px; font-weight:660 } h2 { font-size:15px; font-weight:620 }
+main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 328px; gap:18px }
+section { background:var(--glass); border:1px solid var(--line); border-radius:21px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; box-shadow:0 5px 20px #19113905 }
+textarea { flex:1; width:100%; min-height:250px; resize:none; color:inherit; background:transparent; border:0; border-top:1px solid var(--line); padding:12px 3px; font:15px/1.55 -apple-system,BlinkMacSystemFont,sans-serif }
+textarea:focus-visible { outline:2px solid #9881f1; outline-offset:3px; border-radius:6px }
+small,footer,p { color:var(--sub); font-size:12px } #summary { font-weight:600; color:var(--ink) } #sources { margin-top:-6px }
+button,select { border-radius:24px; padding:7px 13px; border:1px solid var(--line); color:inherit; background:var(--glass); font:600 12px -apple-system,sans-serif; cursor:pointer; white-space:nowrap }
+button:hover,select:hover { background:#997bef24 } button:disabled { opacity:.5; cursor:default }
+#linkedin { background:var(--ink); color:light-dark(white,#201f36); padding:11px 18px; font-size:13px }
+#linkedin:hover { background:light-dark(#52449f,#d1c5ff) }
+canvas { width:100%; max-width:360px; align-self:center; border-radius:14px }
+@media(max-width:740px) { main { grid-template-columns:1fr } body { padding:18px } footer { flex-wrap:wrap } }

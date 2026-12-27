@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Selflayer Open Tabs",
+  "version": "0.1.0",
+  "description": "Search open pages from sites you choose in Selflayer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2JS5YRaCShzv+ufDbuFg0KE+NEVlQNfauw+pFyRJxmTwgZEytRVpzp+yqK61MykQEeUUrctmmUhfxLVzwnsQ3iySlAEjTeD/dlgVJYKcdYrFzpgDVZRN4JRutYyJOJYTAvQwzn/ehcrgCNcgB8PsLnlWs0JOXgIBIVm2UYRV792iphybxxkJnDi8gphJNLU/mzgneUFJ/Z47tMB2Ljcrsdc95l/RK9yKykJnE6HRzG+GR0uQraBu4H+vwN72js1IEfT3IkORgd6hS7NP4gpQfHElTZO9umg0Ol7bOGPWl6gAwRPMneC+cOWkZez1+06pC5a3SEMPqQSqQyUcLnn0EQIDAQAB",
+  "permissions": ["activeTab", "scripting", "nativeMessaging", "alarms"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "incognito": "not_allowed",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Selflayer open-tab search", "default_popup": "popup.html" }
+}

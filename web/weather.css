@@ -1,0 +1,41 @@
+.forecast,.weather-message{font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:white;border-radius:16px;background:radial-gradient(ellipse at 8% 15%,#878df255,transparent 70%),linear-gradient(110deg,#306cb9b0,#23598096);box-shadow:inset 0 1px 0 #ffffff24;overflow:hidden}
+.forecast.night,.weather-message{background:radial-gradient(ellipse at 6% 12%,#7b71dc55,transparent 72%),linear-gradient(120deg,#24294eaa,#292454b0)}
+.forecast>div:first-child{display:flex;align-items:center;gap:8px;padding:12px}
+.forecast svg{width:47px;flex:none;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;filter:drop-shadow(0 2px 6px #ffe7ba32)}
+.forecast>div:first-child>div{min-width:0;display:grid;gap:3px}
+.forecast b,.forecast span{display:block;overflow:hidden;white-space:pre;text-overflow:ellipsis}
+.forecast b{font-weight:600;font-size:14px;letter-spacing:-.2px}
+.forecast span{color:#e3eeff;font-size:11px}
+.forecast strong{font-weight:350;font-size:36px;letter-spacing:-1.7px;margin-left:auto;white-space:nowrap}
+.forecast sup{font-size:13px;vertical-align:top;display:inline-block;margin-top:6px;letter-spacing:0}
+.hours{display:flex;justify-content:space-evenly;padding:9px 0;background:#070f352f;border-top:1px solid #ffffff21;text-align:center}
+.hours>div{flex:1}
+.hours svg{width:24px;display:block;margin:3px auto}
+.hours b{font-size:12px}
+.hours small,.order-shell .hours small{color:#a6ebff;font-size:10px}
+.weather-message{padding:15px;line-height:1.5;color:#edeaff}
+.weather-message button{display:block;margin-top:10px;font-weight:600}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:14px}
+#gallery h1{grid-column:1/-1}
+#gallery .order-card{width:100%}
+#island-card::before{background:radial-gradient(circle at 90% 10%,#ffcb6b75,transparent 26%),linear-gradient(140deg,#8276ff22,#47baff77)}
+#island-card svg{background:linear-gradient(145deg,#67d8ff,#4261cc)}
+#island-widget p{color:var(--muted);line-height:1.5}
+.island-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:24px;margin-top:22px;align-items:start}
+.island-options,.island-sample{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:5px 18px 18px;box-shadow:var(--glass-edge),var(--lift)}
+.island-options label,.location-choice,#city-search{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:52px}
+.island-options label{border-bottom:1px solid var(--line);font-weight:500}
+.island-options select,#city-search input{font:inherit;font-size:13px;padding:7px 10px;border-radius:11px;color:inherit;background:var(--control);border:1px solid var(--line)}
+#city-search input{flex:1;min-width:0}
+#island-widget #city-search{margin:0 0 10px}
+#places button{display:block;width:100%;text-align:left;margin-bottom:5px}
+#place-name{overflow-wrap:anywhere}
+#follow{flex:none}
+.island-sample{background:radial-gradient(ellipse at 0 0,#423460,#18182a 80%);color:white;padding:15px 16px}
+.island-sample header{margin-bottom:9px;font-size:12px;color:#c4c1dd}
+.island-sample header b{color:white}
+#island-widget .island-sample button{margin-left:auto;background:#ffffff17;color:white}
+#island-widget .weather-message button{margin-left:0}
+#island-widget .island-sample button:hover{background:#ffffff30}
+#island-widget #weather-credit{display:block;margin:6px auto;background:none;border:0;color:var(--muted)}
+@media(max-width:765px){.island-grid{grid-template-columns:1fr}.island-sample{max-width:352px;margin:auto}}

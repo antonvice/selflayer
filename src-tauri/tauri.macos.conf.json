@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "externalBin": [
+      "binaries/whisperpunk-asr",
+      "binaries/whisperpunk-nemotron",
+      "binaries/whisperpunk-actions",
+      "binaries/whisperpunk-screen"
+    ]
+  }
+}

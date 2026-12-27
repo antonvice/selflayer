@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" width="1024" height="1024">
+  <defs>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#528dff"/><stop offset=".38" stop-color="#3021a2"/>
+      <stop offset=".66" stop-color="#221465"/><stop offset="1" stop-color="#7220ae"/>
+    </linearGradient>
+    <radialGradient id="ice" cx=".09" cy=".15" r=".85">
+      <stop stop-color="#58ffff"/><stop offset=".36" stop-color="#337aff" stop-opacity=".82"/><stop offset="1" stop-color="#4038ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose" cx=".92" cy=".84" r=".79">
+      <stop stop-color="#ff70cc"/><stop offset=".52" stop-color="#b347ff" stop-opacity=".68"/><stop offset="1" stop-color="#6747ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pearl" x1=".15" y1="0" x2=".72" y2="1">
+      <stop stop-color="#c2ffff"/><stop offset=".34" stop-color="#fff"/><stop offset=".67" stop-color="#ecedff"/><stop offset="1" stop-color="#ffccfa"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2=".36">
+      <stop stop-color="#26deff"/><stop offset=".8" stop-color="#7869fb"/><stop offset="1" stop-color="#3c27c9"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="1" y2=".25">
+      <stop stop-color="#5919db"/><stop offset=".62" stop-color="#ff94ed"/><stop offset="1" stop-color="#fff2ff"/>
+    </linearGradient>
+    <!-- 824 px centered on a 1024 px canvas. macOS supplies the rim and shadow. -->
+    <rect id="tile" x="9.765625" y="9.765625" width="80.46875" height="80.46875" rx="18"/>
+    <clipPath id="clip"><use xlink:href="#tile"/></clipPath>
+    <!-- Folded S. Leave the counter open on both sides at small sizes. -->
+    <g id="ribbons">
+      <path id="s" d="M79 23 C76 30 69 36 59 36 H48 C38 36 37 42 45 43 L59 45 C83 48 71 77 49 77 H21 C24 70 31 64 41 64 H52 C62 64 63 58 55 57 L41 55 C17 52 29 23 51 23Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#tile" fill="url(#glass)"/>
+  <g clip-path="url(#clip)">
+    <use xlink:href="#tile" fill="url(#ice)"/>
+    <use xlink:href="#tile" fill="url(#rose)"/>
+    <path d="M2 49Q49 58 85 3H0" fill="#fff" opacity=".085"/>
+    <path d="M12 98Q51 94 98 35V99" fill="#ffcaff" opacity=".1"/>
+  </g>
+  <use xlink:href="#ribbons" y="2" fill="#1a0353" opacity=".26"/>
+  <use xlink:href="#ribbons" fill="url(#pearl)"/>
+  <path d="M51 23 C29 23 17 52 41 55 L55 57 C37 53 31 30 51 23" fill="url(#blue)"/>
+  <path d="M49 77 C71 77 83 48 59 45 L45 43 C63 47 69 70 49 77" fill="url(#pink)"/>
+</svg>

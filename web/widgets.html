@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-workbench data-view="widgets"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selflayer Widgets</title><link rel="stylesheet" href="selflayer.css"><link rel="stylesheet" href="weather.css"><script defer src="weather.js"></script><script defer src="orders-countries.js"></script><script defer src="widget-catalog.js"></script><script defer src="widget-connectors.js"></script><script defer src="widget-studio.js"></script><script defer src="widgets.js"></script><link rel="stylesheet" href="widget-studio.css"></head>
+<body><main class="order-shell"><nav><button type="button" id="library" hidden>‹ Widgets</button></nav>
+<section id="gallery"><header style="grid-column:1/-1"><h1>Widgets</h1><button id="api-manage">API connections</button></header>
+<form id="quick-build" class="compose-box">
+<label for="description">What would you like to see?</label>
+<div><input id="description" maxlength="500" autocomplete="off" placeholder="My local weather and the next three meetings"><button class="studio-primary">Create widget</button></div>
+<section class="examples" aria-label="Try a widget"></section>
+</form>
+<div id="my-widgets"></div>
+<h2>Built in</h2><button id="island-card" class="order-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a4 4 0 0 1 0-8 6 6 0 0 1 11 1 4 4 0 1 1 1 7zM14 6a4 4 0 1 1 6 5M17 1v2m6 3h-2"/></svg><strong>Camera island</strong><span id="island-summary">Local weather</span><b aria-hidden="true">↗</b></button>
+<button id="orders-card" class="order-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7 12 2l9.5 5v10L12 22l-9.5-5zM2.5 7 12 12l9.5-5M12 12v10M7 4.6l9.5 5V14"/></svg><strong>Order tracking</strong><span id="preview">Shipments and delivery updates</span><b aria-hidden="true">↗</b></button>
+<button id="live-card" class="order-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><strong>Live workflows</strong><span>Teach Selfie and edit voice commands</span><b aria-hidden="true">↗</b></button></section>
+<dialog id="api" aria-labelledby="api-heading">
+<header><h2 id="api-heading">Connect data</h2><button id="api-close" aria-label="Close connections">×</button></header>
+<div id="api-body">
+<div id="api-home">
+<form id="api-search">
+<label for="api-query">Find an API or paste a public HTTPS address</label>
+<div class="api-flex"><input id="api-query" maxlength="2048" placeholder="e.g. exchange rates or https://…" autocomplete="off"><button class="studio-primary" id="api-find">Search</button><button type="button" id="api-spec" hidden>Read OpenAPI</button></div>
+<small id="api-hint">Downloads the APIs.guru catalog on first search. Your search stays on this Mac.</small>
+</form>
+<div id="api-results"></div>
+<div id="api-suggestions">
+<h3>Try a public source</h3>
+<div class="api-flex"><button id="api-coin"><i>₿</i><span>Crypto price<small>Coinbase · Spot</small></span></button><button id="api-plane"><i>✈</i><span>Flight tracker<small>ADS-B · Callsign</small></span></button></div>
+<h3>Saved connections</h3><div id="api-saved"></div>
+</div></div>
+<div id="api-review" hidden>
+<button id="api-back">‹ Sources</button>
+<form id="api-request" autocomplete="off">
+<label for="api-url">GET address</label>
+<textarea id="api-url" maxlength="2048" rows="2" required spellcheck="false"></textarea>
+<small id="api-help">Use a read-only JSON endpoint. Never put credentials in the address.</small>
+<div class="api-flex">
+<label>Authentication<select id="api-auth"><option value="public">None</option><option value="bearer">Bearer token</option><option value="key">X-API-Key</option></select></label>
+<label id="api-key-wrap" hidden>Read-only credential<input id="api-secret" type="password" autocomplete="new-password" maxlength="4096"></label>
+</div>
+<footer><small id="api-destination"></small><button class="studio-primary" id="api-preview">Allow once &amp; preview</button></footer>
+</form>
+<form id="api-permission" hidden>
+<strong id="api-origin"></strong><small id="api-detail"></small>
+<div class="api-flex">
+<label>Connection name<input id="api-name" maxlength="60" autocomplete="off" required></label>
+<label>Refresh<select id="api-minutes"><option value="1">Every minute</option><option value="5">Every 5 min</option><option selected value="15">Every 15 min</option><option value="60">Hourly</option></select></label>
+</div>
+<h3>Choose up to 5 fields · edit their labels</h3>
+<div id="api-fields"></div>
+<footer><small id="api-grant"></small><button class="studio-primary" id="api-approve">Connect &amp; add</button></footer>
+</form>
+</div>
+</div>
+<div id="api-message" role="status"></div>
+</dialog>
+<section id="builder" hidden>
+<header><h1 id="builder-heading">New widget</h1><button id="remove-widget" hidden>Delete widget…</button></header>
+<div class="studio-layout">
+<div class="studio-tools">
+<form id="widget-form">
+<label for="widget-prompt">Describe your widget</label>
+<textarea id="widget-prompt" rows="3" maxlength="500" placeholder="Show local weather, then my next meeting" required></textarea>
+<div class="studio-submit"><button type="button" id="api-add">＋ Connect API</button><button id="compose" class="studio-primary">Build preview</button></div>
+</form>
+<div class="examples" aria-label="Start with a widget"></div>
+<div id="studio-status" role="status"></div>
+<div id="choose-city" hidden><form id="widget-place"><input id="widget-city" aria-label="City name" maxlength="80" minlength="2" required><button>Find city</button></form><div id="city-matches"></div></div>
+<div id="layout-controls" hidden>
+<label for="widget-name">Widget name</label>
+<input id="widget-name" maxlength="60" autocomplete="off">
+<div id="block-list" aria-label="Sections"></div>
+<div class="block-actions"><select id="add-block" aria-label="Add section"></select><select id="widget-unit" aria-label="Temperature unit"><option value="Auto">Automatic units</option><option>°C</option><option>°F</option></select></div>
+</div>
+</div>
+<div class="studio-display">
+<div class="studio-device"><header><i></i><strong id="sample-name">Preview</strong></header>
+<div id="sample-content"></div>
+<button id="sample-credit" hidden>Weather by Open-Meteo ↗</button></div>
+<div class="studio-save"><label><input type="checkbox" id="pin-widget"> Show on island hover</label><button class="studio-primary" id="save-widget" disabled>Save widget</button></div>
+</div>
+</div></section>
+<section id="island-widget" hidden>
+<h1>Camera island</h1>
+<p>Hover just below the camera to see your widget. Changes save automatically.</p>
+<div class="island-grid">
+<div class="island-options">
+<label>Show on hover<select id="island-mode"><option>Weather</option><option>Calendar</option><option>Activity</option></select></label>
+<div id="weather-options">
+<label>Temperature<select id="degrees"><option value="Auto">Automatic</option><option>°C</option><option>°F</option></select></label>
+<label>Next five hours<input id="hourly" type="checkbox"></label>
+<div class="location-choice"><b id="place-name"></b><button id="follow">Use current location</button></div>
+<form id="city-search"><input type="search" id="city" aria-label="City" required minlength="2" maxlength="100" placeholder="Find a city or town"><button>Search</button></form>
+<div id="places" role="status"></div>
+<small>Automatic weather uses a one-time location fix when the forecast is opened and needs updating. Only rounded coordinates go to Open-Meteo. Searching sends your city query.</small>
+</div>
+<p id="mode-help" hidden></p>
+</div>
+<div id="weather-preview"><div class="island-sample"><header><b>Selfie</b> <span id="preview-label">Weather</span> <button id="reload-weather">Refresh</button></header><div id="weather-data" aria-live="polite"></div></div>
+<button id="weather-credit">Weather and city search by Open-Meteo ↗</button></div>
+</div>
+</section>
+<section id="orders" hidden><header><h1>Order tracking</h1><button id="refresh" type="button">Refresh</button></header>
+<p id="sync" role="status"></p><div class="order-sources"><button type="button" id="shop-account">Connect Shop</button> <small id="shop-state" role="status"></small></div>
+<figure><svg id="routes" viewBox="0 0 360 180" role="img" aria-label="Shipment origins and destinations"><image href="orders-world.svg" width="360" height="180"/><g id="pins"></g></svg><figcaption id="map-caption"></figcaption></figure>
+<ul id="shipments" aria-label="Shipments"></ul>
+<details id="preferences"><summary>Tracking settings</summary><div><label><input id="enabled" type="checkbox"> Check daily at 8 AM, noon and 5 PM</label>
+<p>Shipping emails and connected Shop orders update the list. Open a tracking link to see the carrier’s latest scan.</p></div></details>
+</section><dialog id="delete-widget" aria-label="Delete widget"><h2>Delete this widget?</h2><p>Your data sources will stay connected.</p><form method="dialog"><button value="cancel" autofocus>Cancel</button><button value="delete">Delete</button></form></dialog><dialog id="collect-dialog" aria-labelledby="collect-title" aria-describedby="collect-name"><h2 id="collect-title">Mark collected?</h2><p id="collect-name"></p><p>This removes this shipment from Orders.</p><form method="dialog"><button value="cancel" autofocus>Cancel</button><button id="confirm-collect" value="confirm">Mark collected</button></form></dialog><p id="error" role="alert"></p></main></body></html>

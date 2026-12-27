@@ -1,0 +1,6 @@
+[
+  {"id":"convert","title":"Convert units","prefix":"convert","argument":"expression","hint":"5 km to miles"},
+  {"id":"find_files","title":"Find files","prefix":"find files","argument":"query","hint":"meeting notes"},
+  {"id":"snippet","title":"Read snippet","prefix":"read snippet","argument":"name","hint":"email signature"},
+  {"id":"notify","title":"Show notification","prefix":"notify me","argument":"message","hint":"Time to stretch"}
+]

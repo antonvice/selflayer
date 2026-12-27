@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-view="launcher"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selflayer Search</title><link rel="stylesheet" href="selflayer.css"><script defer src="monitor.js"></script><script defer src="widget-catalog.js"></script><script defer src="launcher.js"></script></head>
+<body><main>
+  <div class="bar">
+    <img class="brand" src="selflayer-mark.png" width="34" height="34" alt="">
+    <svg viewBox="0 0 24 24" class="lens" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="query" type="text" role="combobox" aria-label="Search, calculate, or ask AI" aria-controls="results" aria-autocomplete="list" aria-expanded="false" placeholder="Search, calculate, or ask AI…" autocomplete="off" spellcheck="false" maxlength="3000" autofocus>
+    <span id="index-progress" role="progressbar" aria-label="Local file indexing" aria-valuemin="0" aria-valuemax="100" hidden><i aria-hidden="true"></i><span></span></span>
+    <button id="ask" title="Ask AI in the response window (Tab)" aria-label="Ask AI" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m9 2 1.8 5.2L16 9l-5.2 1.8L9 16l-1.8-5.2L2 9l5.2-1.8ZM16 13v4m-2-2h4"/></svg>Ask AI <kbd>⇥</kbd></button>
+  </div>
+  <section id="matches" hidden><div id="results" role="listbox" aria-multiselectable="true" aria-label="Search results"></div><div id="empty" role="status"></div>
+  <aside id="home-monitor" aria-label="System activity" hidden>
+    <div class="resources"><div class="resource" title="Total CPU utilization across all cores. Load is the one-minute load average."><b>CPU</b><strong>—</strong><i aria-hidden="true"></i><small></small></div><div class="resource" title="Anonymous, wired and compressed memory as a share of physical RAM."><b>Memory</b><strong>—</strong><i aria-hidden="true"></i><small></small></div><div class="resource" title="Combined block-device reads and writes per second. The bar shows used capacity on the startup data volume."><b>Disk</b><strong>—</strong><i aria-hidden="true"></i><small></small></div><div class="resource" title="Device utilization reported by the graphics driver."><b>GPU</b><strong>—</strong><i aria-hidden="true"></i><small></small></div></div>
+    <div class="proc-heading"><b id="process-heading">Top processes</b><button type="button" id="docker-status" aria-pressed="false" title="Show Docker containers only"></button><button id="process-sort" type="button">CPU ↓</button></div>
+    <div id="process-rows" title="CPU is per core. Memory is resident size for Mac processes and working memory for containers."></div>
+  </aside>
+  <footer><span id="status" role="status"></span><div class="actions">
+    <button id="widget-library" title="Open your widget library">Widgets</button>
+    <button id="contacts-access" title="Allow Punk Bar to find people by name or nickname" hidden>Enable Contacts</button>
+    <button id="open" title="Open selected result or copy a calculation (Return)"><kbd>↵</kbd> <span>Open</span></button>
+    <button id="calendar-access" title="Allow search across upcoming Calendar events" hidden>Enable Calendar</button>
+    <button id="action-toggle" aria-label="Actions" aria-haspopup="dialog" title="Actions for the selected result (⌘K)"><span>Actions</span> <kbd>⌘K</kbd></button>
+    <button id="more" title="Show up to 50 results (Shift + Command + Return)"><kbd>⇧⌘↵</kbd> <span>More</span></button>
+  </div></footer></section>
+  <section id="action-panel" role="dialog" aria-labelledby="action-title" hidden>
+    <header><strong id="action-title">Actions</strong><button id="action-close" type="button" aria-label="Close actions"><kbd>Esc</kbd></button></header>
+    <div id="action-picker">
+      <input id="action-filter" role="combobox" aria-label="Filter actions" aria-controls="action-list" aria-expanded="true" placeholder="Filter actions…" autocomplete="off">
+      <div id="action-list" role="listbox" aria-label="Actions"></div>
+    </div>
+    <form id="action-form" hidden>
+      <label id="action-name-label"><span>Name</span><input id="action-name" maxlength="80" required></label>
+      <label id="action-value-label"><span>Value</span><textarea id="action-value" rows="3" maxlength="5000" required></textarea></label>
+      <div><button id="action-back" type="button">Back</button><button type="submit">Save</button></div>
+    </form>
+    <small id="action-status" role="status"></small>
+  </section>
+</main></body></html>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSLocationUsageDescription</key><string>Show weather near you in the camera island. Selflayer sends rounded coordinates to Open-Meteo when you view the forecast.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Show weather near you in the camera island. Selflayer sends rounded coordinates to Open-Meteo when you view the forecast.</string>
+<key>NSMicrophoneUsageDescription</key><string>Selflayer records when you hold your shortcut or turn on hands-free listening.</string>
+<key>NSContactsUsageDescription</key><string>Find people by name or nickname in Punk Bar and open their Apple Contacts card.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Search upcoming events in Punk Bar and file verified invitations when Gmail triage actions are enabled.</string>
+<key>NSRemindersFullAccessUsageDescription</key><string>Create reminders for verified bills when Gmail triage actions are enabled.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Find and preview your Desktop files in local Selflayer search.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Find and preview your Documents files in local Selflayer search.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Find and preview your Downloads files in local Selflayer search.</string>
+<key>LSUIElement</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>Perform the Mac actions you request by voice.</string>
+</dict></plist>

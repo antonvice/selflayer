@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-view="engine" data-workbench>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selflayer Engine</title><link rel="stylesheet" href="selflayer.css"><script defer src="models.js"></script><script defer src="model-hub.js"></script></head>
+<body><main class="hub-shell">
+  <header><div><h1><span class="widget-mark" aria-hidden="true"></span>Model hub</h1>
+    <p id="hardware">Detecting this Mac…</p></div>
+    <button type="button" id="train" title="Open language model training and test GLiDE">Train ↗</button>
+  </header>
+  <div class="hub-toolbar">
+    <nav class="sources" aria-label="Model library"><button id="discover" aria-pressed="true">Discover</button><button id="local" aria-pressed="false">On Device</button></nav>
+    <input id="query" type="search" maxlength="160" aria-label="Search Hugging Face models" placeholder="Search Hugging Face…">
+    <select id="format" aria-label="Model format"><option value="all">All formats</option><option value="gguf">GGUF</option><option value="mlx">MLX</option></select>
+    <select id="sort" aria-label="Sort models"><option value="downloads">Popular</option><option value="lastModified">Latest</option></select>
+    <button id="refresh" aria-label="Refresh models" title="Refresh model inventory and results">↻</button>
+  </div>
+  <div class="hub-browser">
+    <section class="hub-results" aria-label="Models"><div class="hub-caption"><span id="source-title">Hugging Face</span><span id="count"></span></div>
+      <p id="list-status" role="status"></p><div id="model-list" role="group" aria-label="Model results"></div></section>
+    <section class="hub-detail" id="detail" aria-label="Model details"><p class="hub-empty">Select a model to compare its quantizations.</p></section>
+  </div>
+  <div id="transfer" class="hub-transfer" hidden><div><strong id="transfer-title"></strong><span id="transfer-note" role="status"></span></div>
+    <progress id="transfer-progress" aria-label="Download progress"></progress><button id="transfer-action"></button></div>
+  <footer class="hub-route"><label for="chat-model">Chat &amp; screenshots</label><select id="chat-model" disabled>
+    <option value="">Reading current model…</option>
+    <optgroup label="Gemini · Cloud">
+      <option value="gemini-3.8-flash" data-runtime="gemini">Gemini 3.8 Flash</option>
+      <option value="gemini-3.6-flash" data-runtime="gemini">Gemini 3.6 Flash</option>
+      <option value="gemini-3.1-pro-preview" data-runtime="gemini">Gemini 3.1 Pro Preview</option>
+      <option value="gemini-4-argon" data-runtime="gemini">Gemini 4 Argon</option>
+    </optgroup><optgroup id="studio-models" label="Unsloth Studio · Local"></optgroup></select>
+    <span id="route-note" role="status"></span></footer>
+</main></body></html>

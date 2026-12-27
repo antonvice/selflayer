@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-view="projects" data-workbench><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selflayer Projects</title><link rel="stylesheet" href="selflayer.css">
+<script defer src="projects.js"></script></head>
+<body><main>
+<header><h1><span class="widget-mark" aria-hidden="true"></span>Projects</h1><button id="new" title="Create a workspace or link an existing folder">New project…</button></header>
+<label id="pick-row" hidden>Workspace<select id="pick"></select></label>
+<form id="create" hidden><label>Name<input id="name" required maxlength="80" placeholder="Website"></label>
+<label>Local folder<input id="folder" required placeholder="~/Developer/site" autocomplete="off" spellcheck="false"></label>
+<label class="toggle"><input id="create-folder" type="checkbox"> Create folder if missing</label>
+<label>Brief<textarea id="new-brief" rows="3" maxlength="3000"></textarea></label>
+<div class="tools"><button type="submit">Save project</button><button id="close-create" type="button">Cancel</button></div></form>
+<p id="empty" class="detail" hidden>Add a project to save its brief and tasks.</p>
+<article id="project" hidden>
+  <header><span id="path" class="detail"></span><button id="chat" title="Open this project’s conversation. Questions include its brief and open tasks.">Open chat</button></header>
+  <form id="brief-form"><label>Brief<textarea id="brief" maxlength="3000" rows="3"></textarea></label><button id="save" type="submit" hidden>Save brief</button></form>
+  <details id="project-rules"><summary title="Apply a correction to future replies in this project’s chat">Chat instructions</summary>
+    <form id="rules-form"><textarea id="rules" rows="2" maxlength="512" aria-label="Project chat instructions" placeholder="Use Python examples…"></textarea>
+      <div class="tools"><button id="rules-save" type="submit" hidden>Save instructions</button>
+      <button id="rules-undo" type="button" title="Restore this project's previous instructions" hidden>Undo edit</button>
+      <button id="rules-reload" type="button" title="Replace this draft with the latest saved version" hidden>Reload saved</button></div></form>
+  </details>
+  <section><h2>Tasks</h2><ul id="tasks" aria-label="Project tasks"></ul><form id="add-task" class="tools">
+  <input id="task" aria-label="New task" placeholder="Add a task…" maxlength="256" required><button type="submit">Add</button></form></section>
+  <section><h2>Checks</h2><div class="tools"><select id="recipe" aria-label="Project check"></select><button id="run" title="Run the selected command in this folder">Run</button>
+  <button id="cancel" hidden>Cancel check</button></div><p id="missing" class="detail" hidden></p><ul id="checks" aria-label="Check results"></ul></section>
+</article>
+<p id="status" role="status" aria-live="polite"></p>
+</main></body></html>

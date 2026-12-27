@@ -1,0 +1,12 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
+if (process.platform !== 'darwin') process.exit(0);
+execFileSync(process.execPath, ['scripts/prepare-web.mjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/prepare-nemotron-sidecar.mjs'], { stdio: 'inherit' });
+execFileSync('swift', ['build', '--package-path', 'native', '-c', 'release'], { stdio: 'inherit' });
+const triple = execFileSync('rustc', ['-vV'], { encoding: 'utf8' }).match(/host: (.*)/)[1];
+mkdirSync('src-tauri/binaries', { recursive: true });
+execFileSync('swiftc', ['-parse-as-library', '-O', 'native/actions/main.swift', 'native/actions/voice_extensions.swift', 'native/actions/triage.swift', 'native/actions/live.swift', '-o', `src-tauri/binaries/whisperpunk-actions-${triple}`], { stdio: 'inherit' });
+copyFileSync('native/.build/release/WhisperpunkASR', `src-tauri/binaries/whisperpunk-asr-${triple}`);
+copyFileSync('native/.build/release/WhisperpunkScreen', `src-tauri/binaries/whisperpunk-screen-${triple}`);
+writeFileSync('src-tauri/tauri.macos.conf.json', JSON.stringify({ bundle: { externalBin: ['binaries/whisperpunk-asr', 'binaries/whisperpunk-nemotron', 'binaries/whisperpunk-actions', 'binaries/whisperpunk-screen'] } }, null, 2) + '\n');

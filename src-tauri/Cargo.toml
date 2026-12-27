@@ -1,0 +1,45 @@
+[package]
+name = "whisperpunk"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+cc = "1"
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "=0.18.2"
+rubato = "0.16"
+hound = "3.5"
+handy-keys = { path = "../third_party/handy-keys" }
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "native-tls"] }
+tokio = { version = "1", features = ["macros", "time", "sync", "process", "net", "io-util"] }
+base64 = "0.22"
+rusqlite = "0.40.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+block2 = "0.6"
+dispatch2 = { version = "0.3", features = ["block2"] }
+tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel", rev = "da9c9a8d4eb7f0524a2508988df1a7d9585b4904" }
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "UNUserNotificationCenter", "UNNotificationSettings", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationTrigger"] }
+macos-accessibility-client = "0.0.1"
+objc2-app-kit = { version = "0.3", features = ["NSWorkspace", "NSRunningApplication"] }
+regex = "1"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+arboard = "3"
+enigo = "0.6"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

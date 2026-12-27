@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory · Selflayer</title><link rel="stylesheet" href="/brain.css"></head>
+<body><main><header><div class="brand"><i aria-hidden="true">◈</i><h1>Memory</h1></div>
+<form id="search"><input id="q" type="search" placeholder="Search by words or meaning" aria-label="Search memories" autofocus><button>Search</button></form></header>
+<div class="layout"><aside><h2 id="list-title">Recently saved</h2><p id="status" role="status"></p><nav id="results" aria-label="Memories"></nav></aside>
+<section id="detail" hidden><article><div class="source-head"><span class="sigil" aria-hidden="true">◈</span><span id="source"></span></div>
+<blockquote id="quote"></blockquote><p id="dates"></p><details><summary>Source details</summary><p id="location"></p><small id="revision"></small><pre id="current"></pre></details></article>
+<div class="connections"><div class="controls"><h2>Connections</h2><label><input type="checkbox" id="history"> History</label><label>Depth <select id="depth"><option>1</option><option>2</option></select></label></div>
+<div id="graph" aria-label="Connected memories"></div></div></section></div></main><script src="/brain.js"></script></body></html>

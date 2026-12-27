@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-view="train" data-workbench>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selflayer Train</title><link rel="stylesheet" href="selflayer.css">
+  <script defer src="engine-jobs.js"></script><script defer src="studio.js"></script>
+</head>
+<body><main class="train-shell">
+  <header><div><h1><span class="widget-mark" aria-hidden="true"></span>Train</h1><p id="hardware">Unsloth Studio</p></div>
+    <button type="button" id="open-studio" title="Open Unsloth Desktop for the full graph editor and advanced training options">Studio ↗</button>
+  </header>
+  <div class="train-toolbar"><nav class="sources" aria-label="Training workspace">
+    <button type="button" data-page="configure" aria-pressed="true">Configure</button>
+    <button type="button" data-page="recipes" aria-pressed="false">Data recipes</button>
+    <button type="button" data-page="runs" aria-pressed="false">Runs</button>
+  </nav><button type="button" id="refresh" aria-label="Refresh current view" title="Refresh from Studio">↻</button></div>
+  <p id="notice" role="status" hidden></p>
+  <section id="configure" class="train-layout" aria-label="Configure training">
+    <form id="train-form" class="train-card">
+      <div class="card-heading"><i aria-hidden="true">◇</i><h2>Fine-tune a model</h2></div>
+      <div class="train-fields">
+        <label>Base model<select id="base" required></select></label>
+      </div>
+      <div class="card-heading section-rule"><i aria-hidden="true">▤</i><h2>Training data</h2></div>
+      <div class="train-fields">
+        <label>Source<select id="source"><option value="local">Studio library</option><option value="hub">Hugging Face</option></select></label>
+        <label id="local-field">Dataset<select id="dataset-choice" required></select></label>
+        <label id="hub-field" hidden>Dataset ID<input id="hub-id" placeholder="owner/dataset" maxlength="180"></label>
+      </div>
+      <div id="hub-options" class="train-fields" hidden><label>Subset<input id="subset" placeholder="Default" maxlength="128"></label><label>Split<input id="split" value="train" maxlength="128"></label></div>
+      <div id="local-actions" class="inline-actions"><button type="button" id="upload-data">Import file…</button><button type="button" id="from-recipes">Prepare with a recipe →</button></div>
+      <small id="format-info" class="detail" aria-live="polite"></small>
+      <div id="mapping" class="train-fields" hidden><label>Input column<select id="user-column"></select></label><label>Answer column<select id="answer-column"></select></label></div>
+      <div class="card-heading section-rule"><i aria-hidden="true">≋</i><h2>Training settings</h2></div>
+      <div class="train-fields training-length">
+        <label>Method<select id="method"><option value="lora">LoRA adapter</option><option value="full" disabled>Full fine-tune</option></select></label>
+        <label>Length<select id="length"><option value="steps">Steps</option><option value="epochs">Epochs</option></select></label>
+        <label id="count-label"><span>Steps</span><input id="count" type="number" value="4" min="1" max="10000" required></label>
+      </div>
+      <details class="train-fold"><summary>Parameters</summary><div class="train-fields">
+        <label id="rank-field">Rank<select id="rank"><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select></label>
+        <label>Learning rate<input type="number" id="rate" value="0.0002" min="0.000000001" max="1" step="any" required></label>
+        <label>Batch size<input type="number" id="batch" value="1" min="1" max="64" required></label>
+        <label>Gradient accumulation<input type="number" id="accumulation" value="1" min="1" max="128" required></label>
+        <label>Context length<input type="number" id="context" value="512" min="64" max="32768" required></label>
+        <label>Run name<input id="run-name" placeholder="Optional" maxlength="80"></label>
+      </div></details>
+    </form>
+    <aside class="train-side"><div class="train-card run-preview"><span class="train-caption">Run preview</span><h2 id="preview-name">Choose a base model</h2>
+      <p id="preview-set">Choose a dataset</p><dl id="preview-details"></dl>
+      <button form="train-form" type="submit" class="train-primary" id="start" disabled>Start training</button></div>
+      <details class="train-card train-fold"><summary>Test GLiDE 0.8B</summary>
+        <form id="decision-form"><input id="utterance" aria-label="Test utterance" placeholder="Open Calendar…" required maxlength="4000"><button>Classify</button></form>
+        <output id="prediction" aria-live="polite"></output></details>
+    </aside>
+  </section>
+  <section id="recipes" aria-label="Data recipes" hidden>
+    <div id="gallery"><h2>Saved in Studio</h2><div id="saved" class="recipe-grid"></div>
+      <h2>Learning recipes</h2><div id="templates" class="recipe-grid"></div></div>
+    <div id="editor" hidden><button type="button" id="back-recipes" class="text-button">← Recipes</button>
+      <div class="train-layout"><section class="train-card"><div class="card-heading"><i aria-hidden="true">⌘</i><h2>Recipe editor</h2></div>
+        <label>Recipe name<input id="recipe-name" maxlength="160"></label>
+        <div id="seed-row" class="recipe-seed" hidden><span id="seed-name"></span><button type="button" id="pick-document">Choose document…</button></div>
+        <label id="recipe-source-row" hidden>Seed repository<input id="recipe-source" placeholder="owner/name"></label>
+        <label id="provider-row" hidden>Generation model<select id="recipe-model"></select></label>
+        <h3>Blocks</h3><div id="blocks"></div>
+        <button id="save-recipe" type="button">Save recipe</button><div id="past-builds" hidden></div>
+      </section><aside class="train-card recipe-run"><span class="train-caption">Dataset build</span>
+        <div id="output-columns" class="output-columns"></div>
+        <label>Output rows<input id="recipe-rows" type="number" value="5" min="1" max="100000"></label>
+        <div class="inline-actions"><button id="check" type="button">Check</button><button id="preview" type="button" title="Generate up to five sample rows">Preview</button></div>
+        <button id="full" type="button" class="train-primary">Build dataset</button>
+      </aside></div></div>
+    <section id="recipe-result" class="train-card" aria-label="Recipe execution" hidden></section>
+  </section>
+  <section id="runs" hidden aria-label="Training runs">
+    <section class="train-card" id="current-run" aria-label="Current run"></section>
+    <section class="train-card"><header><h2>Training history</h2><span class="train-caption" id="history-count"></span></header><div id="history"></div></section>
+    <details class="train-card train-fold" id="quick"><summary>Quick tune &amp; saved adapters</summary>
+      <section id="engine-jobs" data-scope="train" aria-label="Quick LoRA training" hidden><form id="ej-form">
+        <label>Base model<select id="ej-model" required></select></label><label>Training data<select id="ej-data"><option value="sample">Uppercase example</option><option value="file">Choose JSONL…</option></select></label>
+        <div class="ej-controls"><label>Steps<input id="ej-steps" type="number" min="1" max="2000" value="4" required></label>
+          <label>Rank<select id="ej-rank"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><button id="ej-submit" disabled>Queue fine-tune</button></div></form>
+        <p id="ej-status" role="status"></p><ul id="ej-list" aria-label="Saved adapters"></ul><div id="ej-preview" aria-live="polite"></div></section>
+    </details>
+  </section>
+</main></body></html>

@@ -1,0 +1,49 @@
+{
+  "id": "voice-intent-en-ru-v1",
+  "name": "Voice intent · English / Russian",
+  "repo": "convaiinnovations/laya",
+  "revision": "fd4f9dbcf4fde222fd43174bdd4c3b08b789e4e1",
+  "folder": "multilingual",
+  "question": {
+    "type": "choice",
+    "instructions": "Which intention did the speaker explicitly express? Choose clarify if the next step or its target is missing.",
+    "criteria": {
+      "write": "Dictate or paste these words as text.",
+      "act": "Perform an explicitly named action on the Mac.",
+      "ask": "Explain, answer a question or help solve a problem.",
+      "clarify": "The intended action, question or target is too ambiguous."
+    }
+  },
+  "train": [
+    ["Paste the words we will meet on Tuesday.", "write"],
+    ["Type the following into the current field: thank you for your help.", "write"],
+    ["Запиши фразу: я буду через пять минут.", "write"],
+    ["Напечатай в поле: договор готов.", "write"],
+    ["Switch to Finder.", "act"],
+    ["Turn the volume down.", "act"],
+    ["Открой приложение Календарь.", "act"],
+    ["Переключись на следующее окно.", "act"],
+    ["What does a hash map do?", "ask"],
+    ["Explain the error in this function.", "ask"],
+    ["Почему этот алгоритм возвращает пустой список?", "ask"],
+    ["Объясни, как работает сортировка.", "ask"],
+    ["Do the thing we talked about.", "clarify"],
+    ["That one, you know.", "clarify"],
+    ["Ну, сделай с этим как-нибудь.", "clarify"],
+    ["Там вот это самое.", "clarify"]
+  ],
+  "test": [
+    ["Write this sentence in the text box: tomorrow works for me.", "write"],
+    ["Вставь текст: заказ можно забирать.", "write"],
+    ["Напечатай фразу доброе утро.", "write"],
+    ["Open Activity Monitor.", "act"],
+    ["Mute my Mac.", "act"],
+    ["Увеличь яркость экрана.", "act"],
+    ["How does binary search work?", "ask"],
+    ["Объясни, зачем нужен индекс в базе данных.", "ask"],
+    ["Why does this program divide by zero?", "ask"],
+    ["That thing again, please.", "clarify"],
+    ["С этим, ну ты понимаешь.", "clarify"],
+    ["Сделай как тогда.", "clarify"]
+  ]
+}

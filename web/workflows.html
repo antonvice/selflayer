@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-view="workflows" data-workbench>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selflayer Workflows</title><link rel="stylesheet" href="selflayer.css">
+<script defer src="recipes.js"></script><script defer src="live-workflows.js"></script><script defer src="workflows.js"></script></head>
+<body><main class="wf-shell">
+<header class="wf-head"><div class="wf-title"><span class="widget-mark" aria-hidden="true"></span><h1>Workflows</h1></div>
+<div class="wf-head-actions"><label class="wf-search"><i aria-hidden="true"></i><input id="search" type="search" placeholder="Search workflows" aria-label="Search workflows"></label>
+<button type="button" class="wf-primary" id="new-task"><span aria-hidden="true">＋</span> New task</button></div></header>
+<div class="wf-toolbar"><nav class="wf-tabs" aria-label="Workflow views"><button id="tasks-tab" type="button" aria-pressed="true">Tasks</button><button id="live-tab" type="button" aria-pressed="false">Live workflows</button><button id="history-tab" type="button" aria-pressed="false">Run history</button></nav>
+<div class="wf-filters"><select id="filter" aria-label="Filter tasks"><option value="all">All workflows</option><option value="scheduled">Scheduled</option><option value="event">Event-driven</option><option value="paused">Paused</option></select>
+<select id="history-filter" aria-label="Filter history" hidden><option value="recent">Recent runs</option><option value="archived">Archived</option></select>
+<button type="button" id="refresh" aria-label="Refresh workflows" title="Refresh workflows">↻</button></div></div>
+<p id="status" role="status" aria-live="polite">Loading workflows…</p>
+<section id="voice-library" aria-label="Live workflows" hidden>
+  <div class="voice-guide">
+    <div class="voice-heading"><span class="voice-mic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 13v3m4-7v10m4-15v20m4-16v12m4-14v16m4-11v6m4-4v2"/></svg></span>
+      <div><h2>Teach Selfie by voice</h2><p>Tap <kbd>⌥</kbd> + <kbd>Right ⌘</kbd> and say each command separately. Live performs the actions as you teach.</p></div>
+    </div>
+    <ol class="voice-how">
+      <li><strong>Start learning</strong><p>“Learn workflow research”</p></li>
+      <li><strong>Demonstrate</strong><p>“Find the tab about robotics”<br>“Scroll to sources”</p></li>
+      <li><strong>Review and save</strong><p>“Finish workflow”<br>“Save workflow” or “Discard workflow”</p></li>
+    </ol>
+    <div class="voice-example"><span>Try it later with <b>“Run workflow research with neuroscience”</b></span>
+      <button id="voice-example" type="button">Use example</button></div>
+  </div>
+  <div class="voice-heading voice-saved"><h2>Saved workflows</h2><span id="voice-count"></span></div>
+  <div id="voice-list"></div>
+</section>
+<ul id="tasks" class="wf-list" aria-label="Workflows"></ul><ul id="runs" class="wf-list" aria-label="Workflow runs" hidden></ul>
+<div id="empty-state" class="wf-empty" hidden><span class="wf-empty-icon" aria-hidden="true"><i class="wf-clock"></i></span>
+<h2 id="empty-title"></h2><p id="empty-hint"></p><button type="button" id="empty-action"></button></div>
+</main>
+<dialog class="wf-sheet" id="voice-editor" aria-labelledby="voice-title">
+<header><h2 id="voice-title">New Live workflow</h2><button id="voice-close" aria-label="Close editor" type="button">×</button></header>
+<div class="wf-sheet-scroll">
+  <form id="voice-form">
+    <label for="voice-name">Workflow name</label>
+    <input id="voice-name" class="wf-name" required maxlength="48" placeholder="e.g. Morning research" autocomplete="off">
+    <p class="voice-cue" id="voice-cue"></p>
+    <div class="voice-heading"><h3>Actions</h3><span id="voice-limit"></span></div>
+    <div id="voice-steps"></div>
+    <button type="button" id="voice-add">＋ Add step</button>
+    <label class="voice-summary"><input type="checkbox" id="voice-read"> Summarize the final screen</label>
+    <p class="voice-help">Saving doesn’t run any actions. Live checks your permissions each time you run it.</p>
+  </form>
+</div>
+<p id="voice-notice" role="alert" hidden></p>
+<footer><button type="button" id="voice-delete">Delete…</button>
+<div><button type="button" id="voice-cancel">Cancel</button><button type="submit" id="voice-save" form="voice-form">Save workflow</button></div></footer>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheet-title" class="wf-sheet">
+<header><h2 id="sheet-title">Schedule a task</h2><button type="button" id="close" aria-label="Close" title="Close (Esc)">×</button></header>
+<div class="wf-sheet-scroll">
+<div class="wf-type" id="task-type" role="group" aria-label="Task type"><button type="button" id="type-prompt" aria-pressed="true">AI prompt</button><button type="button" id="type-tool" aria-pressed="false">Tool workflow</button></div>
+<form id="prompt-form" class="wf-form">
+<label class="wf-sr" for="task-name">Name (optional)</label><input id="task-name" maxlength="120" class="wf-name" placeholder="Name (optional)">
+<label class="wf-sr" for="instructions">Instructions</label><textarea id="instructions" class="wf-prompt" placeholder="Instructions…" required maxlength="12000"></textarea>
+<div class="wf-group"><label>Model<select id="model"><option value="">Whichever is loaded</option></select></label>
+<label>Thinking effort<select id="effort"><option value="default">Model default</option><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>
+<small id="model-state" class="detail" role="status" hidden></small>
+<div class="wf-group"><label>Repeat<select id="repeat"><option value="once">Once</option><option value="interval">Every interval</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+<label id="date-row" hidden>Date<input id="date" type="date"></label><label id="interval-row" hidden>Every (minutes)<input id="repeat-minutes" type="number" min="5" max="1440" value="60"></label>
+<label id="month-row" hidden>Day of month<input id="month-day" type="number" min="1" max="31" value="1" title="Shorter months use their last day"></label>
+<fieldset id="weekday-row" hidden><legend>Days</legend><div id="weekdays"></div></fieldset>
+<label id="time-row">Time <span class="wf-time"><input id="time" type="time" value="09:00" required><small id="zone" title="Schedule time zone"></small></span></label></div>
+<details class="wf-advanced" id="advanced"><summary>Advanced</summary><div class="wf-group">
+<label>Notifications<select id="notify"><option value="all">Every run</option><option value="failures">Failures only</option><option value="none">Off</option></select></label>
+<label>Archive successful runs<input type="checkbox" role="switch" id="archive"></label>
+<label>Web search<input type="checkbox" role="switch" title="Have Studio look up sources online before answering this task" id="web-search"></label>
+<label id="load-row" hidden>Load this model if needed<input type="checkbox" role="switch" id="load-model"></label></div></details>
+</form>
+<section id="settings-mail" class="wf-builtin" aria-labelledby="mail-title" hidden>
+  <header><h2 id="mail-title">Mail heartbeat</h2><label title="Check the existing read-only mail index"><input id="enabled" type="checkbox" role="switch" aria-label="Enable mail heartbeat"> Enabled</label></header>
+  <p id="mail-state" class="detail"></p>
+  <p id="source-age" class="detail" hidden></p>
+  <div class="controls"><label>Every <select id="interval" aria-label="Mail check interval">
+    <option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>hour</option><option value="180">3 hours</option>
+  </select></label><button id="run" title="Check the read-only local index now">Check now</button></div>
+  <label class="away">Model <select id="engine" aria-label="Mail priority model" title="Use this local engine for new mail. Desktop dictation and chat have priority.">
+    <option value="gguf">Studio · 4B</option><option value="studio">Studio · Heretic 4B</option>
+  </select></label>
+  <label class="away" title="Send important mail alerts to your private bot chat after five minutes of Mac inactivity"><input id="away" type="checkbox"> Telegram when away</label>
+</section>
+<section id="settings-orders" class="wf-builtin" hidden><h2>Order tracking</h2><p id="orders-state"></p><button id="orders-open" type="button">Open Orders widget</button></section>
+<section id="settings-triage" class="wf-builtin" aria-labelledby="triage-title" hidden>
+  <header><h2 id="triage-title">Gmail triage</h2><label><input id="triage-enabled" type="checkbox" role="switch" aria-label="Enable Gmail triage"> <span id="triage-interval">Hourly</span></label></header>
+  <p id="triage-state" class="detail" role="status"></p>
+  <div class="controls"><button id="triage-connect">Connect Gmail</button><button id="triage-run">Check now</button><button id="triage-sample" title="Classify a built-in receipt without Gmail access">Test sample</button></div>
+  <div class="controls"><label>Mode <select id="triage-mode" aria-label="Gmail triage mode">
+    <option value="preview">Preview only</option><option value="sort">Sort quietly · hourly</option><option value="apply">Apply &amp; draft replies</option><option value="send">Apply &amp; send replies</option>
+  </select></label><button id="triage-folder" title="Open the local reply template and résumé folder">Reply files</button><button id="triage-macos" title="Allow verified bill reminders and calendar invitations">Mac access</button>
+  <button id="triage-reset" title="Skip the expired backlog and start with future Gmail changes" hidden>Start from now</button></div>
+  <p class="detail" id="triage-mode-detail"></p>
+</section>
+<section id="settings-index" class="wf-builtin" aria-labelledby="index-title" hidden>
+  <header><h2 id="index-title">Index alerts</h2><label title="Notify me when indexing finishes"><input id="index" type="checkbox" role="switch" aria-label="Enable index alerts"> Enabled</label></header>
+  <p class="detail">Notify when indexing finishes</p>
+</section>
+
+<div id="tool-panel" hidden><div class="nodes" id="current-nodes"></div>
+<form id="recipe-editor"><label for="recipe-ask">Describe the workflow change</label><textarea id="recipe-ask" placeholder="When indexing finishes, remind me to review the new files…" maxlength="1000" required></textarea>
+<button type="submit" id="draft">Draft with AI</button></form><div id="proposal" hidden><h3>Proposed steps</h3><div class="nodes" id="new-nodes"></div>
+<button type="button" id="apply-plan">Apply draft</button> <button type="button" id="discard-plan">Discard</button></div></div>
+<div id="task-info" class="detail" hidden></div>
+</div><p id="sheet-status" role="status" aria-live="polite" hidden></p>
+<footer><div class="wf-secondary"><button type="button" id="remove" hidden>Delete…</button><button type="button" id="pause-task" hidden>Pause</button></div>
+<div><button type="button" id="run-recipe" hidden>Run now</button><button type="submit" form="prompt-form" id="save-task" class="wf-primary">Create task</button></div></footer>
+</dialog></body></html>
